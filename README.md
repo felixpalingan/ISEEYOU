@@ -43,7 +43,7 @@ Instead of running isolated CLI tools and losing track of scattered clues, **ISE
 
 ```mermaid
 flowchart LR
-  subgraph Client ["Client Layer (Next.js 15 Carbon Obsidian Caseboard)"]
+  subgraph Client ["Client Layer (Next.js 15 Aged Noir Evidence Board)"]
     Omni["OmniSearchBar & 9 Modular Extractor Toggles"]
     Dossier["Floating Target Dossier, Reverse Image & Timeline"]
     Board["React Flow Infinite Evidence Caseboard"]
@@ -98,7 +98,7 @@ flowchart LR
 | :--- | :--- | :--- |
 | **Frontend Caseboard** | **Next.js 15 (App Router)**, React 19, TypeScript 5.7+ | Streaming UI, strict type safety via `@iseeyou/shared-types`, persistent canvas mounting, and zero-latency state management. |
 | **Graph Visualization** | **@xyflow/react (React Flow v12)** | Infinite canvas with frozen coordinate persistence (`userNodePositionsRef`), decoupled selection calculation, and AABB anti-overlap layout engine. |
-| **Design System** | **Tailwind CSS**, Carbon Obsidian Tokens, Lucide Icons | High-contrast, low-noise tactical interface with `tabular-nums` alignment and keyboard-first navigation (`/`). |
+| **Design System** | **Tailwind CSS**, Aged Noir Archival Tokens, Lucide Icons | Zero-neon matte charcoal-walnut & corkboard palette with Polaroid, Manila index, and ochre sticky-note cards, 3D mineral pushpins, and cast-shadow oxblood yarn links. |
 | **OSINT Worker Engine** | **Python 3.11+**, **FastAPI**, **Asyncio**, **HTTPX** | High-concurrency asynchronous I/O for non-blocking multi-source OSINT extraction and SSE streaming. |
 | **AI Detective & MCP** | **Gemini**, **Groq**, **OpenAI/OpenRouter**, **Ollama**, **MCP** | Bring-Your-Own-Key (BYOK) multi-provider LLM routing plus a standard JSON-RPC 2.0 stdio MCP server. |
 | **Security & Testing** | **Zod**, **Pydantic v2**, **Pytest**, **Playwright** | Dual-layer Anti-SSRF network protection backed by 105 Python unit tests and 12 Playwright E2E browser tests. |
@@ -127,7 +127,8 @@ The built-in Dork Matrix automatically parses Full Names, Family Surnames/Clans,
 - **Official Decrees, Gazettes & Leaked CVs:** Hunts ministerial decrees (`Surat Keputusan` / `Journal Officiel` / `BOE` / `Bundesgesetzblatt`), civil service rosters, and indexed `PDF`/`XLSX`/`DOCX` resumes or contact rosters.
 - **Private Account Comment & Tag Bypass (IG, TikTok, X):** Universal platform-operator queries surfacing public third-party comments, photo tags, Reels mentions, and replies addressing locked or protected social accounts.
 
-### 3. Live Target Dossier, Visual Reverse Image Search & Timeline
+### 3. Tactile Evidence Board, Live Target Dossier & Reverse Image Search
+- **Aged Noir Corkboard Evidence Canvas (Zero-Neon):** Radial corkboard workspace with a tucked monochrome cartographic map backdrop, multi-artifact physical cards (Polaroid photo prints, Manila ruled index cards, stacked Manila file folders, forensic exposure clippings, and aged ochre sticky notes), deterministic micro-tilt that straightens on hover/selection, matte 3D mineral pushpins, and taut oxblood yarn edges with cast shadows.
 - **1-Click Avatar Reverse Image Search:** Launch visual identity lookups across **Google Lens**, **Yandex Images**, **Bing Visual Search**, and **TinEye** from any discovered avatar or paste a custom target photo URL directly into the Dossier card.
 - **Multi-Avatar Switcher & Chronological Footprint:** Compare avatars across platforms and inspect the target's chronological digital history sorted from earliest account creation to latest activity.
 - **Investigator Sticky Notes & Confidence Tagging:** Tag any evidence card on the board as `Verified`, `Suspected`, or `False Positive`, attach detective notes, or pin manually discovered clues (`+ Spawn on Board`).

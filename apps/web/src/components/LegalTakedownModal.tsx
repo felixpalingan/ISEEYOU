@@ -126,7 +126,7 @@ export function LegalTakedownModal({
             <span className="font-bold text-sm text-vsc-bright">
               Legal Takedown & Privacy Assistant (UU PDP & GDPR)
             </span>
-            <span className="text-[10px] px-2 py-0.5 rounded bg-vsc-dropdown border border-vsc-borderSubtle text-emerald-400 font-bold">
+            <span className="text-[10px] px-2 py-0.5 rounded bg-vsc-dropdown border border-vsc-borderSubtle text-[#9AB8A0] font-bold">
               Task 4.3 Active
             </span>
           </div>
@@ -146,7 +146,7 @@ export function LegalTakedownModal({
             onClick={() => setJurisdiction('uupdp')}
             className={`px-3 py-1 rounded text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap ${
               jurisdiction === 'uupdp'
-                ? 'bg-vsc-card text-sky-300 border border-vsc-accent-blue/70 shadow-sm'
+                ? 'bg-vsc-card text-[#D8C29D] border border-vsc-accent-blue/70 shadow-sm'
                 : 'text-vsc-muted hover:text-vsc-bright'
             }`}
           >
@@ -158,7 +158,7 @@ export function LegalTakedownModal({
             onClick={() => setJurisdiction('gdpr')}
             className={`px-3 py-1 rounded text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap ${
               jurisdiction === 'gdpr'
-                ? 'bg-vsc-card text-sky-300 border border-vsc-accent-blue/70 shadow-sm'
+                ? 'bg-vsc-card text-[#D8C29D] border border-vsc-accent-blue/70 shadow-sm'
                 : 'text-vsc-muted hover:text-vsc-bright'
             }`}
           >
@@ -170,7 +170,7 @@ export function LegalTakedownModal({
             onClick={() => setJurisdiction('dmca')}
             className={`px-3 py-1 rounded text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap ${
               jurisdiction === 'dmca'
-                ? 'bg-vsc-card text-sky-300 border border-vsc-accent-blue/70 shadow-sm'
+                ? 'bg-vsc-card text-[#D8C29D] border border-vsc-accent-blue/70 shadow-sm'
                 : 'text-vsc-muted hover:text-vsc-bright'
             }`}
           >
@@ -257,7 +257,7 @@ export function LegalTakedownModal({
             {/* 1-Click Search Engine De-index Tools Box */}
             <div className="p-3 bg-vsc-panel rounded border border-vsc-border space-y-2 mt-2">
               <div className="flex items-center gap-1.5 text-xs font-bold text-vsc-bright">
-                <Search className="w-3.5 h-3.5 text-sky-400" />
+                <Search className="w-3.5 h-3.5 text-[#C5B08B]" />
                 <span>1-Click Search De-indexing</span>
               </div>
               <p className="text-[10px] text-vsc-muted leading-relaxed">
@@ -305,9 +305,9 @@ export function LegalTakedownModal({
               {/* Compliance & Statutory Deadline Banner */}
               <div className="p-2.5 rounded bg-vsc-panel border border-vsc-border mb-2.5 flex items-center justify-between gap-2 flex-wrap text-[11px]">
                 <div className="flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-amber-400 flex-shrink-0" />
+                  <Clock className="w-3.5 h-3.5 text-[#D8C29D] flex-shrink-0" />
                   <span className="text-vsc-muted">Batas Waktu Tanggapan Resmi:</span>
-                  <strong className="text-amber-300 font-bold">{draftResult.statutoryDeadline}</strong>
+                  <strong className="text-[#D8C29D] font-bold">{draftResult.statutoryDeadline}</strong>
                 </div>
                 <Badge variant="success" size="xs" className="font-mono font-bold">
                   RESMI & BERKEKUATAN HUKUM
@@ -359,7 +359,7 @@ export function LegalTakedownModal({
                 href={draftResult.mailtoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="h-8 px-3 rounded bg-vsc-accent-blue hover:bg-sky-600 text-white font-bold text-xs flex items-center gap-1.5 transition-colors font-mono"
+                className="h-8 px-3 rounded bg-[#7C2D28] hover:bg-[#913630] text-[#F2EBE0] font-bold text-xs flex items-center gap-1.5 transition-colors font-mono"
                 title="Buka email client default dengan draf terisi lengkap"
               >
                 <Mail className="w-3.5 h-3.5" />

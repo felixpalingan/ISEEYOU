@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import {
@@ -62,15 +62,15 @@ export function RemediationPlaybookCard({
   const getPlatformIcon = (platform: RemediationPlatform) => {
     switch (platform) {
       case 'ufw':
-        return <Shield className="w-3.5 h-3.5 text-sky-400" />;
+        return <Shield className="w-3.5 h-3.5 text-[#C5B08B]" />;
       case 'nginx':
-        return <Server className="w-3.5 h-3.5 text-emerald-400" />;
+        return <Server className="w-3.5 h-3.5 text-[#9AB8A0]" />;
       case 'apache':
-        return <FileCode className="w-3.5 h-3.5 text-red-400" />;
+        return <FileCode className="w-3.5 h-3.5 text-[#D69A94]" />;
       case 'cloudflare':
-        return <Cloud className="w-3.5 h-3.5 text-amber-400" />;
+        return <Cloud className="w-3.5 h-3.5 text-[#D8C29D]" />;
       case 'dns':
-        return <Lock className="w-3.5 h-3.5 text-purple-400" />;
+        return <Lock className="w-3.5 h-3.5 text-[#C5B08B]" />;
     }
   };
 
@@ -88,7 +88,7 @@ export function RemediationPlaybookCard({
               onClick={() => setActivePlatform(platform)}
               className={`px-2 py-1 rounded text-[10px] font-bold transition-all flex items-center gap-1.5 whitespace-nowrap flex-shrink-0 ${
                 isActive
-                  ? 'bg-vsc-card text-vsc-bright shadow-sm border border-vsc-accent-blue/60 text-sky-300'
+                  ? 'bg-vsc-card text-vsc-bright shadow-sm border border-vsc-accent-blue/60 text-[#D8C29D]'
                   : 'text-vsc-muted hover:text-vsc-bright hover:bg-vsc-card/50'
               }`}
             >
@@ -155,8 +155,8 @@ export function RemediationPlaybookCard({
       {/* 4. Verification Command */}
       {activeSnippet.verificationCommand && (
         <div className="p-2 bg-vsc-canvas rounded border border-vsc-borderSubtle text-[10px] space-y-1">
-          <div className="flex items-center gap-1 font-bold text-emerald-400">
-            <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+          <div className="flex items-center gap-1 font-bold text-[#9AB8A0]">
+            <CheckCircle2 className="w-3 h-3 text-[#9AB8A0]" />
             <span>Verify Mitigation Success:</span>
           </div>
           <div className="text-vsc-muted font-mono bg-vsc-panel/70 p-1 rounded border border-vsc-borderSubtle/60 break-all select-all">

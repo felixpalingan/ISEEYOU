@@ -326,11 +326,11 @@ export function StructuredDataView({
               <span className="text-xs font-mono text-vsc-muted">Unique Nodes</span>
             </div>
             <div className="flex items-center gap-1.5 mt-2 flex-wrap text-[10px] font-mono text-vsc-muted">
-              <span className="text-sky-400">📁 {subdomainsCount} subs</span>
+              <span className="text-[#C5B08B]">📁 {subdomainsCount} subs</span>
               <span>•</span>
-              <span className="text-emerald-400">🌐 {ipsCount} IPs</span>
+              <span className="text-[#9AB8A0]">🌐 {ipsCount} IPs</span>
               <span>•</span>
-              <span className="text-cyan-300">🔌 {portsCount} ports</span>
+              <span className="text-[#BCC7D1]">🔌 {portsCount} ports</span>
             </div>
           </div>
 
@@ -350,13 +350,13 @@ export function StructuredDataView({
               )}
             </div>
             <div className="flex items-center gap-1.5 mt-2 text-[10px] font-mono">
-              <span className="text-red-400 font-bold">{criticalCount} Crit</span>
+              <span className="text-[#D69A94] font-bold">{criticalCount} Crit</span>
               <span className="text-vsc-muted">•</span>
-              <span className="text-orange-400 font-semibold">{highCount} High</span>
+              <span className="text-[#D8B294] font-semibold">{highCount} High</span>
               <span className="text-vsc-muted">•</span>
-              <span className="text-yellow-400">{mediumCount} Med</span>
+              <span className="text-[#D8C29D]">{mediumCount} Med</span>
               <span className="text-vsc-muted">•</span>
-              <span className="text-blue-300">{lowCount} Low</span>
+              <span className="text-[#BCC7D1]">{lowCount} Low</span>
             </div>
           </div>
 
@@ -364,7 +364,7 @@ export function StructuredDataView({
           <div className="bg-vsc-card border border-vsc-border rounded p-3 relative overflow-hidden shadow-sm">
             <div className="flex items-center justify-between text-[11px] font-mono text-vsc-muted mb-1">
               <span className="font-semibold uppercase tracking-wider">Identity & Breaches</span>
-              <Key className="w-3.5 h-3.5 text-amber-400" />
+              <Key className="w-3.5 h-3.5 text-[#D8C29D]" />
             </div>
             <div className="flex items-baseline gap-2 mt-1">
               <span className="text-2xl font-black font-mono text-vsc-bright">
@@ -373,11 +373,11 @@ export function StructuredDataView({
               <span className="text-xs font-mono text-vsc-muted">Identities</span>
             </div>
             <div className="flex items-center gap-2 mt-2 text-[10px] font-mono text-vsc-muted">
-              <span className={breachesCount > 0 ? 'text-vsc-critical font-bold' : 'text-emerald-400'}>
+              <span className={breachesCount > 0 ? 'text-vsc-critical font-bold' : 'text-[#9AB8A0]'}>
                 {breachesCount > 0 ? `⚠️ ${breachesCount} breach leaks` : '✓ 0 breaches'}
               </span>
               <span>•</span>
-              <span className="text-purple-300">👤 {profilesCount} profiles</span>
+              <span className="text-[#C5B08B]">👤 {profilesCount} profiles</span>
             </div>
           </div>
         </div>
@@ -408,7 +408,7 @@ export function StructuredDataView({
                 : 'text-vsc-muted hover:text-vsc-bright'
             }`}
           >
-            <Layers className="w-3.5 h-3.5 text-sky-400" />
+            <Layers className="w-3.5 h-3.5 text-[#C5B08B]" />
             <span>Asset Inventory ({nodes.length})</span>
           </button>
           <button
@@ -420,7 +420,7 @@ export function StructuredDataView({
                 : 'text-vsc-muted hover:text-vsc-bright'
             }`}
           >
-            <Globe className="w-3.5 h-3.5 text-emerald-400" />
+            <Globe className="w-3.5 h-3.5 text-[#9AB8A0]" />
             <span>Network Links ({edges.length})</span>
           </button>
         </div>
@@ -460,13 +460,13 @@ export function StructuredDataView({
                   className={`px-2 py-0.5 rounded uppercase font-bold text-[10px] transition-colors ${
                     severityFilter === sev
                       ? sev === 'critical'
-                        ? 'bg-red-950 text-red-300 border border-vsc-critical'
+                        ? 'bg-[#2B1715] text-[#D69A94] border border-vsc-critical'
                         : sev === 'high'
-                        ? 'bg-orange-950 text-orange-300 border border-orange-500'
+                        ? 'bg-[#2D2018] text-[#D8B294] border border-[#96613A]/55'
                         : sev === 'medium'
-                        ? 'bg-yellow-950 text-yellow-300 border border-yellow-500'
+                        ? 'bg-[#2B2418] text-[#D8C29D] border border-[#9A7F54]/55'
                         : sev === 'low'
-                        ? 'bg-blue-950 text-blue-300 border border-blue-400'
+                        ? 'bg-[#23272B] text-[#BCC7D1] border border-[#52606D]/50'
                         : 'bg-vsc-card text-vsc-bright border border-vsc-border'
                       : 'text-vsc-muted hover:text-vsc-bright'
                   }`}
@@ -505,7 +505,7 @@ export function StructuredDataView({
               title="Export Findings to CSV"
               className="h-7 px-2 text-[11px] font-mono flex items-center gap-1"
             >
-              <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-400" />
+              <FileSpreadsheet className="w-3.5 h-3.5 text-[#9AB8A0]" />
               <span className="hidden sm:inline">CSV</span>
             </Button>
             <Button
@@ -516,7 +516,7 @@ export function StructuredDataView({
               title="Export Full Intelligence to JSON"
               className="h-7 px-2 text-[11px] font-mono flex items-center gap-1"
             >
-              <FileJson className="w-3.5 h-3.5 text-amber-400" />
+              <FileJson className="w-3.5 h-3.5 text-[#D8C29D]" />
               <span className="hidden sm:inline">JSON</span>
             </Button>
             {onExportPDF && (
@@ -526,7 +526,7 @@ export function StructuredDataView({
                 onClick={onExportPDF}
                 data-testid="btn-export-pdf"
                 title="Export Official PDF Audit Report"
-                className="h-7 px-2 text-[11px] font-mono flex items-center gap-1 text-sky-400 hover:text-sky-300"
+                className="h-7 px-2 text-[11px] font-mono flex items-center gap-1 text-[#C5B08B] hover:text-[#D8C29D]"
               >
                 <FileDown className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">PDF</span>
@@ -590,7 +590,7 @@ export function StructuredDataView({
                             {finding.severity.toUpperCase()}
                           </Badge>
                           {cve && (
-                            <Badge variant="default" size="sm" className="font-mono text-cyan-300">
+                            <Badge variant="default" size="sm" className="font-mono text-[#BCC7D1]">
                               {cve}
                             </Badge>
                           )}
@@ -764,17 +764,17 @@ export function StructuredDataView({
                             </span>
                           )}
                           {node.type === 'port' && (
-                            <span className="text-cyan-300">
+                            <span className="text-[#BCC7D1]">
                               Port {node.value} ({String(node.metadata?.service || 'TCP')})
                             </span>
                           )}
                           {node.type === 'breach' && (
-                            <span className="text-red-400">
+                            <span className="text-[#D69A94]">
                               HIBP Breach Match: {String(node.metadata?.maskedPassword || 'Masked Hash')}
                             </span>
                           )}
                           {node.type === 'username' && (
-                            <span className="text-purple-300">
+                            <span className="text-[#C5B08B]">
                               Platform: {String(node.metadata?.platform || 'Profile')}
                             </span>
                           )}
@@ -809,7 +809,7 @@ export function StructuredDataView({
                                 }
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="px-1.5 py-0.5 rounded border border-emerald-700/60 bg-emerald-950/30 hover:bg-emerald-800/40 text-[10px] text-emerald-300 flex items-center gap-1"
+                                className="px-1.5 py-0.5 rounded border border-[#46634B]/60 bg-[#212B23] hover:bg-[#2A372D] text-[10px] text-[#9AB8A0] flex items-center gap-1"
                                 title="Open URL in new tab"
                               >
                                 <span>Open</span>
@@ -821,7 +821,7 @@ export function StructuredDataView({
                             {onSelectNode && (
                               <button
                                 onClick={() => onSelectNode(node)}
-                                className="px-1.5 py-0.5 rounded border border-vsc-border hover:border-sky-500 text-[10px] text-vsc-muted hover:text-sky-300"
+                                className="px-1.5 py-0.5 rounded border border-vsc-border hover:border-[#9A7F54]/50 text-[10px] text-vsc-muted hover:text-[#D8C29D]"
                                 title={`Inspect ${node.label || node.value}`}
                               >
                                 Inspect

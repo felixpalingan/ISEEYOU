@@ -753,60 +753,60 @@ export function LeadInspectorDrawer({
   return (
     <aside
       data-testid="lead-inspector-drawer"
-      className="w-[380px] max-h-[calc(100vh-88px)] flex flex-col bg-[#0F1219]/95 backdrop-blur-xl border border-white/[0.08] rounded-xl shadow-2xl overflow-hidden text-xs text-slate-200 z-20"
+      className="w-[calc(100vw-24px)] max-w-[360px] max-h-[calc(100vh-88px)] flex flex-col bg-[#1A1512]/96 backdrop-blur-md border border-[#362B22] rounded-lg shadow-2xl overflow-hidden text-xs text-[#D6CEC2] z-20"
     >
-      {/* Top Navigation Segmented Bar */}
-      <div className="px-3 py-2 bg-[#131720] border-b border-white/[0.07] flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1 font-mono text-[10px] bg-[#090B10] p-0.5 rounded-lg border border-white/[0.06] flex-1">
+      {/* Top Navigation Underline Tab Bar (Evidence | Dorks | AI | Pin) */}
+      <div className="px-3 bg-[#15110E] border-b border-[#342A21] flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1 font-mono text-[10px] flex-1">
           <button
             type="button"
             onClick={() => onTabChange('node')}
-            className={`flex-1 py-1 px-1.5 rounded-md font-medium flex items-center justify-center gap-1 transition-all ${
+            className={`flex-1 py-2.5 px-1.5 font-medium flex items-center justify-center gap-1 border-b-2 transition-all ${
               activeTab === 'node'
-                ? 'bg-white/[0.09] text-white border border-white/[0.08] shadow-sm'
-                : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                ? 'border-[#C5B08B] text-[#EAE2D6]'
+                : 'border-transparent text-[#9E9182] hover:text-[#EAE2D6]'
             }`}
           >
-            <Crosshair className="w-3 h-3 text-sky-400" />
+            <Crosshair className="w-3 h-3 text-[#C5B08B]" />
             <span>Lead</span>
           </button>
           <button
             type="button"
             onClick={() => onTabChange('dorks')}
             data-testid="tab-dork-matrix"
-            className={`flex-1 py-1 px-1.5 rounded-md font-medium flex items-center justify-center gap-1 transition-all ${
+            className={`flex-1 py-2.5 px-1 font-medium flex items-center justify-center gap-1 border-b-2 transition-all whitespace-nowrap ${
               activeTab === 'dorks'
-                ? 'bg-white/[0.09] text-white border border-white/[0.08] shadow-sm'
-                : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                ? 'border-[#C5B08B] text-[#EAE2D6]'
+                : 'border-transparent text-[#9E9182] hover:text-[#EAE2D6]'
             }`}
           >
-            <Radar className="w-3 h-3 text-sky-400" />
-            <span>Dork Matrix</span>
+            <Radar className="w-3 h-3 text-[#C5B08B] flex-shrink-0" />
+            <span>Dorks</span>
           </button>
           <button
             type="button"
             onClick={() => onTabChange('ai')}
             data-testid="tab-ai-detective"
-            className={`flex-1 py-1 px-1.5 rounded-md font-medium flex items-center justify-center gap-1 transition-all ${
+            className={`flex-1 py-2.5 px-1.5 font-medium flex items-center justify-center gap-1 border-b-2 transition-all ${
               activeTab === 'ai'
-                ? 'bg-white/[0.09] text-white border border-white/[0.08] shadow-sm'
-                : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                ? 'border-[#C5B08B] text-[#EAE2D6]'
+                : 'border-transparent text-[#9E9182] hover:text-[#EAE2D6]'
             }`}
           >
-            <Sparkles className="w-3 h-3 text-emerald-400" />
+            <Sparkles className="w-3 h-3 text-[#8FB095]" />
             <span>AI</span>
           </button>
           <button
             type="button"
             onClick={() => onTabChange('pin')}
             data-testid="tab-pin-clue"
-            className={`flex-1 py-1 px-1.5 rounded-md font-medium flex items-center justify-center gap-1 transition-all ${
+            className={`flex-1 py-2.5 px-1.5 font-medium flex items-center justify-center gap-1 border-b-2 transition-all ${
               activeTab === 'pin'
-                ? 'bg-white/[0.09] text-white border border-white/[0.08] shadow-sm'
-                : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                ? 'border-[#C5B08B] text-[#EAE2D6]'
+                : 'border-transparent text-[#9E9182] hover:text-[#EAE2D6]'
             }`}
           >
-            <Pin className="w-3 h-3 text-amber-400" />
+            <Pin className="w-3 h-3 text-[#C5B08B]" />
             <span>Pin</span>
           </button>
         </div>
@@ -814,7 +814,7 @@ export function LeadInspectorDrawer({
         <button
           type="button"
           onClick={onClose}
-          className="p-1 rounded-md hover:bg-white/[0.06] text-slate-400 hover:text-white transition-colors"
+          className="p-1 rounded-md hover:bg-[#261E18] text-[#9E9182] hover:text-[#EAE2D6] transition-colors"
           title="Close Inspector"
         >
           <X className="w-4 h-4" />
@@ -829,31 +829,31 @@ export function LeadInspectorDrawer({
             {selectedNode ? (
               <div className="space-y-3.5">
                 {/* Node Identity Header */}
-                <div className="p-3 rounded-xl bg-[#131720] border border-white/[0.07] space-y-2.5">
+                <div className="p-3 rounded-lg bg-[#211A15] border border-[#342A21] space-y-2.5">
                   <div className="flex items-start gap-3">
                     {selectedAvatar && (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={selectedAvatar}
                         alt={selectedNode.label}
-                        className="w-8 h-8 max-w-[32px] max-h-[32px] rounded-lg object-cover border border-white/[0.12] flex-shrink-0"
+                        className="w-9 h-9 max-w-[36px] max-h-[36px] rounded-[2px] object-cover grayscale border border-[#C8BCA6] flex-shrink-0"
                       />
                     )}
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-300 border border-sky-500/25 font-medium">
+                        <span className="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-[#8A724C]/20 text-[#D8C29D] border border-[#8A724C]/45 font-medium">
                           {selectedNode.type}
                         </span>
                         {typeof selectedNode.metadata?.platform === 'string' && (
-                          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/[0.05] text-slate-300 border border-white/[0.07]">
+                          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#282019] text-[#CFC4B4] border border-[#3E3228]">
                             {selectedNode.metadata.platform}
                           </span>
                         )}
                       </div>
-                      <div className="text-sm font-semibold text-slate-100 mt-1 truncate">
+                      <div className="text-sm font-semibold text-[#EAE2D6] mt-1 truncate">
                         {selectedNode.label}
                       </div>
-                      <div className="text-[11px] font-mono text-slate-400 break-all">
+                      <div className="text-[11px] font-mono text-[#9E9182] break-all">
                         {selectedNode.value}
                       </div>
                     </div>
@@ -864,16 +864,16 @@ export function LeadInspectorDrawer({
                     <button
                       type="button"
                       onClick={() => copyText('node-val', selectedNode.value)}
-                      className="flex-1 py-1.5 px-2.5 rounded-md bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-slate-200 font-mono text-[10px] font-medium flex items-center justify-center gap-1.5 transition-colors"
+                      className="flex-1 py-1.5 px-2.5 rounded-md bg-[#261E18] hover:bg-[#30261E] border border-[#3C3026] text-[#DFD6C7] font-mono text-[10px] font-medium flex items-center justify-center gap-1.5 transition-colors"
                     >
                       {copiedKey === 'node-val' ? (
                         <>
-                          <Check className="w-3 h-3 text-emerald-400" />
-                          <span className="text-emerald-300">Copied</span>
+                          <Check className="w-3 h-3 text-[#9AB8A0]" />
+                          <span className="text-[#9AB8A0]">Copied</span>
                         </>
                       ) : (
                         <>
-                          <Copy className="w-3 h-3 text-slate-400" />
+                          <Copy className="w-3 h-3 text-[#9E9182]" />
                           <span>Copy Value</span>
                         </>
                       )}
@@ -883,7 +883,7 @@ export function LeadInspectorDrawer({
                         href={selectedProfileUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 py-1.5 px-2.5 rounded-md bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-200 font-mono text-[10px] font-medium flex items-center justify-center gap-1.5 transition-colors"
+                        className="flex-1 py-1.5 px-2.5 rounded-md bg-[#8A724C]/22 hover:bg-[#8A724C]/35 border border-[#9A7F54]/50 text-[#D8C29D] font-mono text-[10px] font-medium flex items-center justify-center gap-1.5 transition-colors"
                       >
                         <ExternalLink className="w-3 h-3" />
                         <span>Open Profile</span>
@@ -893,9 +893,9 @@ export function LeadInspectorDrawer({
 
                   {/* Reverse Image Search if node has an avatar */}
                   {selectedAvatar && (
-                    <div className="pt-2 border-t border-white/[0.06] flex items-center justify-between gap-1.5">
-                      <span className="text-[10px] font-mono text-slate-400 flex items-center gap-1.5">
-                        <Camera className="w-3 h-3 text-sky-400" />
+                    <div className="pt-2 border-t border-[#342A21] flex items-center justify-between gap-1.5">
+                      <span className="text-[10px] font-mono text-[#9E9182] flex items-center gap-1.5">
+                        <Camera className="w-3 h-3 text-[#C5B08B]" />
                         Reverse Photo:
                       </span>
                       <div className="flex items-center gap-1">
@@ -903,7 +903,7 @@ export function LeadInspectorDrawer({
                           href={`https://lens.google.com/uploadbyurl?url=${encodeURIComponent(selectedAvatar)}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08] text-slate-200 text-[10px] font-mono hover:bg-white/[0.08]"
+                          className="px-2 py-0.5 rounded bg-[#261E18] border border-[#3C3026] text-[#DFD6C7] text-[10px] font-mono hover:bg-[#30261E]"
                         >
                           Lens ↗
                         </a>
@@ -911,7 +911,7 @@ export function LeadInspectorDrawer({
                           href={`https://yandex.com/images/search?rpt=imageview&url=${encodeURIComponent(selectedAvatar)}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08] text-slate-200 text-[10px] font-mono hover:bg-white/[0.08]"
+                          className="px-2 py-0.5 rounded bg-[#261E18] border border-[#3C3026] text-[#D8C29D] text-[10px] font-mono hover:bg-[#30261E]"
                         >
                           Yandex ↗
                         </a>
@@ -921,9 +921,9 @@ export function LeadInspectorDrawer({
                 </div>
 
                 {/* 1-Click Lead-Chaining Actions on Selected Node */}
-                <div className="p-3 rounded-xl bg-[#131720] border border-white/[0.07] space-y-2">
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-semibold flex items-center gap-1.5">
-                    <Play className="w-3 h-3 text-sky-400" />
+                <div className="p-3 rounded-lg bg-[#211A15] border border-[#342A21] space-y-2">
+                  <div className="text-[10px] font-mono uppercase tracking-wider text-[#9E9182] font-semibold flex items-center gap-1.5">
+                    <Play className="w-3 h-3 text-[#C5B08B]" />
                     <span>Chain Next OSINT Step From This Lead</span>
                   </div>
 
@@ -943,13 +943,13 @@ export function LeadInspectorDrawer({
                               'social_presence_scanner',
                             ])
                           }
-                          className="w-full py-1.5 px-2.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-sky-200 font-mono text-[11px] font-semibold flex items-center justify-between transition-colors disabled:opacity-50"
+                          className="w-full py-2 px-2.5 rounded-md bg-[#C2AD88] hover:bg-[#D1BE9B] text-[#181411] font-mono text-[11px] font-semibold flex items-center justify-between transition-colors disabled:opacity-50"
                         >
-                          <span className="flex items-center gap-2">
-                            <Crosshair className="w-3.5 h-3.5 text-sky-400" />
+                          <span className="flex items-center gap-2 text-left">
+                            <Crosshair className="w-3.5 h-3.5 text-[#181411] flex-shrink-0" />
                             <span>Full Deep Sweep (Profile, Family Clan, Academic & 66+ Sites)</span>
                           </span>
-                          <ArrowRight className="w-3.5 h-3.5 text-sky-300" />
+                          <ArrowRight className="w-3.5 h-3.5 text-[#181411] flex-shrink-0" />
                         </button>
                         <button
                           type="button"
@@ -957,25 +957,25 @@ export function LeadInspectorDrawer({
                           onClick={() =>
                             onRunModuleOnNode(selectedNode, ['deep_profile_extractor'])
                           }
-                          className="w-full py-1.5 px-2.5 rounded-lg bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.08] text-slate-200 font-mono text-[11px] font-medium flex items-center justify-between transition-colors disabled:opacity-50"
+                          className="w-full py-1.5 px-2.5 rounded-md bg-[#1A1512] hover:bg-[#2A211A] border border-[#382D24] text-[#D6CEC2] font-mono text-[11px] font-medium flex items-center justify-between transition-colors disabled:opacity-50"
                         >
                           <span className="flex items-center gap-2">
-                            <Fingerprint className="w-3.5 h-3.5 text-sky-400" />
+                            <Fingerprint className="w-3.5 h-3.5 text-[#C5B08B]" />
                             <span>Extract Deep Profile, Academic & Career Leads</span>
                           </span>
-                          <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
+                          <ArrowRight className="w-3.5 h-3.5 text-[#8F8375]" />
                         </button>
                         <button
                           type="button"
                           disabled={isScanning}
                           onClick={() => onRunModuleOnNode(selectedNode, ['connection_mapper'])}
-                          className="w-full py-1.5 px-2.5 rounded-lg bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.08] text-slate-200 font-mono text-[11px] font-medium flex items-center justify-between transition-colors disabled:opacity-50"
+                          className="w-full py-1.5 px-2.5 rounded-md bg-[#1A1512] hover:bg-[#2A211A] border border-[#382D24] text-[#D6CEC2] font-mono text-[11px] font-medium flex items-center justify-between transition-colors disabled:opacity-50"
                         >
                           <span className="flex items-center gap-2">
-                            <Users className="w-3.5 h-3.5 text-emerald-400" />
+                            <Users className="w-3.5 h-3.5 text-[#9AB8A0]" />
                             <span>Map Family Clan, Relatives & Mutual Circle</span>
                           </span>
-                          <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
+                          <ArrowRight className="w-3.5 h-3.5 text-[#8F8375]" />
                         </button>
                         <button
                           type="button"
@@ -983,13 +983,13 @@ export function LeadInspectorDrawer({
                           onClick={() =>
                             onRunModuleOnNode(selectedNode, ['social_presence_scanner'])
                           }
-                          className="w-full py-1.5 px-2.5 rounded-lg bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.08] text-slate-200 font-mono text-[11px] font-medium flex items-center justify-between transition-colors disabled:opacity-50"
+                          className="w-full py-1.5 px-2.5 rounded-md bg-[#1A1512] hover:bg-[#2A211A] border border-[#382D24] text-[#D6CEC2] font-mono text-[11px] font-medium flex items-center justify-between transition-colors disabled:opacity-50"
                         >
                           <span className="flex items-center gap-2">
-                            <Globe className="w-3.5 h-3.5 text-sky-400" />
+                            <Globe className="w-3.5 h-3.5 text-[#BCC7D1]" />
                             <span>Scan Handle / Derived Handles Across 66+ Platforms</span>
                           </span>
-                          <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
+                          <ArrowRight className="w-3.5 h-3.5 text-[#8F8375]" />
                         </button>
                       </>
                     )}
@@ -1000,13 +1000,13 @@ export function LeadInspectorDrawer({
                           type="button"
                           disabled={isScanning}
                           onClick={() => onRunModuleOnNode(selectedNode, ['email_correlator'])}
-                          className="w-full py-1.5 px-2.5 rounded-lg bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.08] text-slate-200 font-mono text-[11px] font-medium flex items-center justify-between transition-colors disabled:opacity-50"
+                          className="w-full py-1.5 px-2.5 rounded-md bg-[#1A1512] hover:bg-[#2A211A] border border-[#382D24] text-[#D6CEC2] font-mono text-[11px] font-medium flex items-center justify-between transition-colors disabled:opacity-50"
                         >
                           <span className="flex items-center gap-2">
-                            <Mail className="w-3.5 h-3.5 text-amber-400" />
+                            <Mail className="w-3.5 h-3.5 text-[#D8C29D]" />
                             <span>Lookup Gravatar, OpenPGP & GitHub</span>
                           </span>
-                          <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
+                          <ArrowRight className="w-3.5 h-3.5 text-[#8F8375]" />
                         </button>
                         <button
                           type="button"
@@ -1014,13 +1014,13 @@ export function LeadInspectorDrawer({
                           onClick={() =>
                             onRunModuleOnNode(selectedNode, ['breach_credential_hunter'])
                           }
-                          className="w-full py-1.5 px-2.5 rounded-lg bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.08] text-slate-200 font-mono text-[11px] font-medium flex items-center justify-between transition-colors disabled:opacity-50"
+                          className="w-full py-1.5 px-2.5 rounded-md bg-[#1A1512] hover:bg-[#2A211A] border border-[#382D24] text-[#D6CEC2] font-mono text-[11px] font-medium flex items-center justify-between transition-colors disabled:opacity-50"
                         >
                           <span className="flex items-center gap-2">
-                            <ShieldAlert className="w-3.5 h-3.5 text-rose-400" />
+                            <ShieldAlert className="w-3.5 h-3.5 text-[#D69A94]" />
                             <span>Check Email in Data Breaches</span>
                           </span>
-                          <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
+                          <ArrowRight className="w-3.5 h-3.5 text-[#8F8375]" />
                         </button>
                       </>
                     )}
@@ -1035,34 +1035,34 @@ export function LeadInspectorDrawer({
                             'ip_threat_intel',
                           ])
                         }
-                        className="w-full py-1.5 px-2.5 rounded-lg bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.08] text-slate-200 font-mono text-[11px] font-medium flex items-center justify-between transition-colors disabled:opacity-50"
+                        className="w-full py-1.5 px-2.5 rounded-md bg-[#1A1512] hover:bg-[#2A211A] border border-[#382D24] text-[#D6CEC2] font-mono text-[11px] font-medium flex items-center justify-between transition-colors disabled:opacity-50"
                       >
                         <span className="flex items-center gap-2">
-                          <Globe className="w-3.5 h-3.5 text-sky-400" />
+                          <Globe className="w-3.5 h-3.5 text-[#BCC7D1]" />
                           <span>Enumerate Subdomains, DNS & Origin IPs</span>
                         </span>
-                        <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
+                        <ArrowRight className="w-3.5 h-3.5 text-[#8F8375]" />
                       </button>
                     )}
 
                     <button
                       type="button"
                       onClick={() => onTabChange('dorks')}
-                      className="w-full py-1.5 px-2.5 rounded-lg bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.08] text-slate-200 font-mono text-[11px] font-medium flex items-center justify-between transition-colors"
+                      className="w-full py-1.5 px-2.5 rounded-md bg-[#1A1512] hover:bg-[#2A211A] border border-[#382D24] text-[#D6CEC2] font-mono text-[11px] font-medium flex items-center justify-between transition-colors"
                     >
                       <span className="flex items-center gap-2">
-                        <Radar className="w-3.5 h-3.5 text-sky-400" />
+                        <Radar className="w-3.5 h-3.5 text-[#C5B08B]" />
                         <span>Generate Private Account Bypass Dorks</span>
                       </span>
-                      <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#8F8375]" />
                     </button>
                   </div>
                 </div>
 
                 {/* Confidence Tagging & Investigator Sticky Notes */}
-                <div className="p-3 rounded-xl bg-[#131720] border border-white/[0.07] space-y-2.5">
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-semibold flex items-center gap-1.5">
-                    <StickyNote className="w-3 h-3 text-amber-400" />
+                <div className="p-3 rounded-lg bg-[#211A15] border border-[#342A21] space-y-2.5">
+                  <div className="text-[10px] font-mono uppercase tracking-wider text-[#9E9182] font-semibold flex items-center gap-1.5">
+                    <StickyNote className="w-3 h-3 text-[#C5B08B]" />
                     <span>Confidence Status & Detective Notes</span>
                   </div>
 
@@ -1074,11 +1074,11 @@ export function LeadInspectorDrawer({
                       }
                       className={`py-1.5 px-2 rounded-md border flex items-center justify-center gap-1 font-medium transition-colors ${
                         selectedNode.confidence === 'verified'
-                          ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
-                          : 'bg-[#090B10] border-white/[0.06] text-slate-400 hover:text-slate-200'
+                          ? 'bg-[#46634B]/28 border-[#46634B]/70 text-[#B4CCB8]'
+                          : 'bg-[#14100D] border-[#46634B]/40 text-[#9AB8A0] hover:bg-[#46634B]/18'
                       }`}
                     >
-                      <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                      <CheckCircle2 className="w-3 h-3" />
                       <span>Verified</span>
                     </button>
                     <button
@@ -1088,11 +1088,11 @@ export function LeadInspectorDrawer({
                       }
                       className={`py-1.5 px-2 rounded-md border flex items-center justify-center gap-1 font-medium transition-colors ${
                         selectedNode.confidence === 'suspected'
-                          ? 'bg-amber-500/15 border-amber-500/40 text-amber-300'
-                          : 'bg-[#090B10] border-white/[0.06] text-slate-400 hover:text-slate-200'
+                          ? 'bg-[#8A724C]/28 border-[#8A724C]/70 text-[#EAD7B7]'
+                          : 'bg-[#14100D] border-[#8A724C]/40 text-[#D8C29D] hover:bg-[#8A724C]/18'
                       }`}
                     >
-                      <AlertTriangle className="w-3 h-3 text-amber-400" />
+                      <AlertTriangle className="w-3 h-3" />
                       <span>Suspect</span>
                     </button>
                     <button
@@ -1102,11 +1102,11 @@ export function LeadInspectorDrawer({
                       }
                       className={`py-1.5 px-2 rounded-md border flex items-center justify-center gap-1 font-medium transition-colors ${
                         selectedNode.confidence === 'false_positive'
-                          ? 'bg-rose-500/15 border-rose-500/40 text-rose-300'
-                          : 'bg-[#090B10] border-white/[0.06] text-slate-400 hover:text-slate-200'
+                          ? 'bg-[#7F2522]/32 border-[#7F2522]/75 text-[#E8BCB7]'
+                          : 'bg-[#14100D] border-[#7F2522]/40 text-[#D69A94] hover:bg-[#7F2522]/20'
                       }`}
                     >
-                      <XCircle className="w-3 h-3 text-rose-400" />
+                      <XCircle className="w-3 h-3" />
                       <span>False Pos</span>
                     </button>
                   </div>
@@ -1120,27 +1120,27 @@ export function LeadInspectorDrawer({
                       })
                     }
                     placeholder="Write investigator sticky notes for this lead (e.g. 'Confirmed same person via IG bio link')..."
-                    className="w-full rounded-lg bg-[#090B10] border border-white/[0.08] focus:border-sky-400/60 outline-none p-2 text-[11px] text-slate-200 font-mono placeholder:text-slate-500"
+                    className="w-full rounded-md bg-[#100D0B] border border-[#382D24] focus:border-[#9A7F54] outline-none p-2 text-[11px] text-[#EAE2D6] font-mono placeholder:text-[#7D7265]"
                   />
                 </div>
 
-                {/* Extracted Sub-Leads with 1-Click "+ Spawn on Board" */}
+                {/* Extracted Sub-Leads */}
                 {spawnableNodeLeads.length > 0 && (
-                  <div className="p-3 rounded-xl bg-[#131720] border border-white/[0.07] space-y-2">
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-sky-400 font-semibold">
+                  <div className="p-3 rounded-lg bg-[#211A15] border border-[#342A21] space-y-2">
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-[#C5B08B] font-semibold">
                       Extracted Leads from This Node
                     </div>
                     <div className="space-y-1.5">
                       {spawnableNodeLeads.map((item) => (
                         <div
                           key={`${item.key}-${item.value}`}
-                          className="flex items-center justify-between gap-2 p-2 rounded-lg bg-[#090B10] border border-white/[0.06]"
+                          className="flex items-center justify-between gap-2 p-2 rounded-md bg-[#14100D] border border-[#2F251D]"
                         >
                           <div className="min-w-0">
-                            <div className="text-[9px] font-mono text-slate-400 uppercase">
+                            <div className="text-[9px] font-mono text-[#8F8375] uppercase">
                               {item.label}
                             </div>
-                            <div className="text-[11px] font-mono font-medium text-slate-100 truncate">
+                            <div className="text-[11px] font-mono font-medium text-[#EAE2D6] truncate">
                               {item.value}
                             </div>
                           </div>
@@ -1155,7 +1155,7 @@ export function LeadInspectorDrawer({
                                 `Extracted from ${selectedNode.label}`
                               )
                             }
-                            className="px-2 py-1 rounded bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-200 font-mono text-[10px] font-medium flex-shrink-0 transition-colors"
+                            className="px-2 py-1 rounded bg-[#8A724C]/22 hover:bg-[#8A724C]/35 border border-[#9A7F54]/45 text-[#D8C29D] font-mono text-[10px] font-medium flex-shrink-0 transition-colors"
                           >
                             + Spawn on Board
                           </button>
@@ -1167,8 +1167,8 @@ export function LeadInspectorDrawer({
 
                 {/* Extracted Metadata Table */}
                 {selectedNode.metadata && Object.keys(selectedNode.metadata).length > 0 && (
-                  <div className="p-3 rounded-xl bg-[#131720] border border-white/[0.07] space-y-1.5">
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-semibold">
+                  <div className="p-3 rounded-lg bg-[#211A15] border border-[#342A21] space-y-1.5">
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-[#9E9182] font-semibold">
                       Raw Intelligence Attributes
                     </div>
                     <div className="space-y-1 max-h-48 overflow-y-auto pr-1">
@@ -1184,10 +1184,10 @@ export function LeadInspectorDrawer({
                         .map(([k, v]) => (
                           <div
                             key={k}
-                            className="flex items-start justify-between gap-2 text-[10px] font-mono py-1 border-b border-white/[0.05] last:border-none"
+                            className="flex items-start justify-between gap-2 text-[10px] font-mono py-1 border-b border-[#2E241C] last:border-none"
                           >
-                            <span className="text-slate-400 flex-shrink-0">{k}:</span>
-                            <span className="text-slate-200 text-right break-all">
+                            <span className="text-[#9E9182] flex-shrink-0">{k}:</span>
+                            <span className="text-[#EAE2D6] text-right break-all">
                               {typeof v === 'object' ? JSON.stringify(v) : String(v)}
                             </span>
                           </div>
@@ -1197,10 +1197,10 @@ export function LeadInspectorDrawer({
                 )}
               </div>
             ) : (
-              <div className="p-5 rounded-xl bg-[#131720]/70 border border-white/[0.06] text-center space-y-2">
-                <Search className="w-5 h-5 text-sky-400 mx-auto" />
-                <div className="text-xs font-semibold text-slate-100">No Evidence Card Selected</div>
-                <p className="text-[11px] text-slate-400 leading-relaxed">
+              <div className="p-5 rounded-lg bg-[#15110E] border border-[#2F251D] text-center space-y-2">
+                <Search className="w-5 h-5 text-[#C5B08B] mx-auto" />
+                <div className="text-xs font-semibold text-[#EAE2D6]">No Evidence Card Selected</div>
+                <p className="text-[11px] text-[#9E9182] leading-relaxed">
                   Click any node card on the Caseboard to inspect its extracted metadata, chain
                   deeper OSINT modules, or tag its confidence level.
                 </p>
@@ -1209,20 +1209,20 @@ export function LeadInspectorDrawer({
           </>
         )}
 
-        {/* TAB 2: TACTICAL GOOGLE DORK MATRIX (PRIVATE ACCOUNT COMMENT BYPASS) */}
+        {/* TAB 2: TACTICAL GOOGLE DORK MATRIX */}
         {activeTab === 'dorks' && (
           <div className="space-y-3" data-testid="dork-matrix-panel">
-            <div className="p-3 rounded-xl bg-[#131720] border border-white/[0.08] space-y-2">
-              <div className="text-xs font-semibold text-slate-100 flex items-center gap-1.5">
-                <Radar className="w-3.5 h-3.5 text-sky-400" />
+            <div className="p-3 rounded-lg bg-[#211A15] border border-[#342A21] space-y-2">
+              <div className="text-xs font-semibold text-[#EAE2D6] flex items-center gap-1.5">
+                <Radar className="w-3.5 h-3.5 text-[#C5B08B]" />
                 <span>Tactical Google Dork Matrix</span>
               </div>
-              <p className="text-[11px] text-slate-400 leading-relaxed">
-                Even if a target&apos;s Instagram, TikTok, or X account is <strong className="text-slate-200">Private</strong>,
+              <p className="text-[11px] text-[#A69989] leading-relaxed">
+                Even if a target&apos;s Instagram, TikTok, or X account is <strong className="text-[#EAE2D6]">Private</strong>,
                 their comments on friends&apos; public posts and public tags remain indexed by Google.
               </p>
               <div className="pt-1">
-                <label className="block text-[10px] font-mono text-slate-400 mb-1">
+                <label className="block text-[10px] font-mono text-[#9E9182] mb-1">
                   Target Handle for Dork Injection:
                 </label>
                 <input
@@ -1230,23 +1230,23 @@ export function LeadInspectorDrawer({
                   value={customDorkHandle}
                   onChange={(e) => setCustomDorkHandle(e.target.value)}
                   placeholder={`Default: ${activeHandle}`}
-                  className="w-full px-2.5 py-1.5 rounded-md bg-[#090B10] border border-white/[0.1] text-xs font-mono text-slate-100 outline-none focus:border-sky-400/60"
+                  className="w-full px-2.5 py-1.5 rounded-md bg-[#100D0B] border border-[#382D24] text-xs font-mono text-[#EAE2D6] outline-none focus:border-[#9A7F54]"
                 />
               </div>
             </div>
 
             {/* Target Language & Region Selector */}
-            <div className="p-3 rounded-xl bg-[#131720] border border-white/[0.08] space-y-2.5" data-testid="dork-language-selector">
+            <div className="p-3 rounded-lg bg-[#211A15] border border-[#342A21] space-y-2.5" data-testid="dork-language-selector">
               <div className="flex items-center justify-between">
-                <div className="text-xs font-semibold text-slate-100 flex items-center gap-1.5">
-                  <Languages className="w-3.5 h-3.5 text-sky-400" />
+                <div className="text-xs font-semibold text-[#EAE2D6] flex items-center gap-1.5">
+                  <Languages className="w-3.5 h-3.5 text-[#C5B08B]" />
                   <span>Dork Language & Region</span>
                 </div>
-                <span className="text-[10px] font-mono text-sky-300 bg-sky-500/15 border border-sky-500/30 px-2 py-0.5 rounded-md">
+                <span className="text-[10px] font-mono text-[#D8C29D] bg-[#8A724C]/20 border border-[#8A724C]/45 px-2 py-0.5 rounded">
                   {DORK_LANGUAGES.find((l) => l.id === dorkLanguage)?.region}
                 </span>
               </div>
-              <p className="text-[10.5px] text-slate-400 leading-relaxed">
+              <p className="text-[10.5px] text-[#A69989] leading-relaxed">
                 Adapts keywords for family lineage, civil decrees, academic archives, and executive roles to match the target&apos;s country or language.
               </p>
               <div className="grid grid-cols-3 gap-1.5 pt-0.5">
@@ -1262,10 +1262,10 @@ export function LeadInspectorDrawer({
                       }}
                       data-testid={`dork-lang-${lang.id}`}
                       className={cn(
-                        "px-2 py-1.5 rounded-lg border text-[11px] font-mono flex items-center justify-center gap-1.5 transition-all cursor-pointer",
+                        "px-2 py-1.5 rounded-md border text-[11px] font-mono flex items-center justify-center gap-1.5 transition-all cursor-pointer",
                         isActive
-                          ? "bg-sky-500/20 border-sky-400/60 text-sky-200 font-semibold shadow-sm shadow-sky-500/10"
-                          : "bg-[#090B10] border-white/[0.06] text-slate-400 hover:text-slate-200 hover:border-white/[0.12]"
+                          ? "bg-[#8A724C]/25 border-[#9A7F54] text-[#EAE2D6] font-semibold"
+                          : "bg-[#14100D] border-[#342A21] text-[#9E9182] hover:text-[#EAE2D6] hover:border-[#4A3B2E]"
                       )}
                     >
                       <span className="text-xs">{lang.flag}</span>
@@ -1280,30 +1280,30 @@ export function LeadInspectorDrawer({
               {tacticalDorks.map((dork) => (
                 <div
                   key={dork.id}
-                  className="p-3 rounded-xl bg-[#131720] border border-white/[0.07] hover:border-white/[0.14] space-y-2 transition-colors"
+                  className="p-3 rounded-lg bg-[#211A15] border border-[#342A21] hover:border-[#4A3B2E] space-y-2 transition-colors"
                 >
-                  <div className="text-[9px] font-mono uppercase tracking-wider text-sky-400 font-semibold">
+                  <div className="text-[9px] font-mono uppercase tracking-wider text-[#C5B08B] font-semibold">
                     {dork.category}
                   </div>
-                  <div className="text-xs font-semibold text-slate-100">{dork.title}</div>
-                  <div className="text-[10px] text-slate-400 leading-relaxed">{dork.desc}</div>
-                  <div className="p-2 rounded-md bg-[#090B10] border border-white/[0.06] font-mono text-[10px] text-slate-200 break-all select-all">
+                  <div className="text-xs font-semibold text-[#EAE2D6]">{dork.title}</div>
+                  <div className="text-[10px] text-[#A69989] leading-relaxed">{dork.desc}</div>
+                  <div className="p-2 rounded bg-[#100D0B] border border-[#2F251D] font-mono text-[10px] text-[#DFD6C7] break-all select-all">
                     {dork.query}
                   </div>
                   <div className="flex items-center gap-2 pt-0.5">
                     <button
                       type="button"
                       onClick={() => copyText(dork.id, dork.query)}
-                      className="px-2.5 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-slate-200 font-mono text-[10px] flex items-center gap-1 transition-colors"
+                      className="px-2.5 py-1 rounded bg-[#261E18] hover:bg-[#30261E] border border-[#3C3026] text-[#DFD6C7] font-mono text-[10px] flex items-center gap-1 transition-colors"
                     >
                       {copiedKey === dork.id ? (
                         <>
-                          <Check className="w-3 h-3 text-emerald-400" />
+                          <Check className="w-3 h-3 text-[#9AB8A0]" />
                           <span>Copied</span>
                         </>
                       ) : (
                         <>
-                          <Copy className="w-3 h-3 text-slate-400" />
+                          <Copy className="w-3 h-3 text-[#9E9182]" />
                           <span>Copy Query</span>
                         </>
                       )}
@@ -1311,7 +1311,7 @@ export function LeadInspectorDrawer({
                     <button
                       type="button"
                       onClick={() => launchGoogleDork(dork.query)}
-                      className="flex-1 py-1 px-2.5 rounded-md bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-200 font-mono text-[10px] font-medium flex items-center justify-center gap-1 transition-colors"
+                      className="flex-1 py-1 px-2.5 rounded bg-[#C2AD88] hover:bg-[#D1BE9B] text-[#181411] font-mono text-[10px] font-semibold flex items-center justify-center gap-1 transition-colors"
                     >
                       <span>Launch Google Dork ↗</span>
                     </button>
@@ -1325,27 +1325,26 @@ export function LeadInspectorDrawer({
         {/* TAB 3: AI DETECTIVE & BYOK TOKEN SETTINGS */}
         {activeTab === 'ai' && (
           <div className="space-y-3" data-testid="ai-detective-panel">
-            {/* BYOK Token & Provider Bar */}
-            <div className="p-3 rounded-xl bg-[#131720] border border-white/[0.07] space-y-2.5">
+            <div className="p-3 rounded-lg bg-[#211A15] border border-[#342A21] space-y-2.5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-1.5">
-                  <Sparkles className="w-4 h-4 text-emerald-400" />
-                  <span className="text-xs font-semibold text-slate-100">AI OSINT Detective</span>
+                  <Sparkles className="w-4 h-4 text-[#8FB095]" />
+                  <span className="text-xs font-semibold text-[#EAE2D6]">AI OSINT Detective</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowByokForm((prev) => !prev)}
                   data-testid="btn-toggle-byok"
-                  className="px-2 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.08] text-slate-200 border border-white/[0.09] font-mono text-[10px] font-medium flex items-center gap-1 transition-colors"
+                  className="px-2 py-1 rounded bg-[#261E18] hover:bg-[#30261E] text-[#DFD6C7] border border-[#3C3026] font-mono text-[10px] font-medium flex items-center gap-1 transition-colors"
                 >
-                  <KeyRound className="w-3 h-3 text-amber-400" />
+                  <KeyRound className="w-3 h-3 text-[#C5B08B]" />
                   <span>{aiConfig.apiKey ? 'Key Active' : 'Set AI Token'}</span>
                 </button>
               </div>
 
               {showByokForm && (
-                <div className="p-2.5 rounded-lg bg-[#090B10] border border-white/[0.07] space-y-2">
-                  <div className="text-[10px] font-mono text-slate-400">
+                <div className="p-2.5 rounded-md bg-[#100D0B] border border-[#2F251D] space-y-2">
+                  <div className="text-[10px] font-mono text-[#9E9182]">
                     Bring-Your-Own-Key (stored locally in your browser):
                   </div>
                   <div className="grid grid-cols-4 gap-1 font-mono text-[10px]">
@@ -1356,8 +1355,8 @@ export function LeadInspectorDrawer({
                         onClick={() => onUpdateAiConfig({ ...aiConfig, provider: prov })}
                         className={`py-1 rounded border uppercase font-medium transition-colors ${
                           aiConfig.provider === prov
-                            ? 'bg-sky-500/15 border-sky-500/40 text-sky-300'
-                            : 'bg-[#131720] border-white/[0.06] text-slate-400 hover:text-slate-200'
+                            ? 'bg-[#8A724C]/25 border-[#9A7F54] text-[#EAE2D6]'
+                            : 'bg-[#1D1713] border-[#342A21] text-[#9E9182] hover:text-[#EAE2D6]'
                         }`}
                       >
                         {prov}
@@ -1372,7 +1371,7 @@ export function LeadInspectorDrawer({
                         onUpdateAiConfig({ ...aiConfig, apiKey: e.target.value })
                       }
                       placeholder={`Paste ${aiConfig.provider.toUpperCase()} API Key...`}
-                      className="w-full px-2.5 py-1.5 rounded-md bg-[#131720] border border-white/[0.09] text-xs font-mono text-white outline-none focus:border-sky-400/60"
+                      className="w-full px-2.5 py-1.5 rounded bg-[#1D1713] border border-[#382D24] text-xs font-mono text-[#EAE2D6] outline-none focus:border-[#9A7F54]"
                     />
                   )}
                   <input
@@ -1382,7 +1381,7 @@ export function LeadInspectorDrawer({
                       onUpdateAiConfig({ ...aiConfig, modelOverride: e.target.value })
                     }
                     placeholder="Optional model override (e.g. llama-3.3-70b-versatile)"
-                    className="w-full px-2.5 py-1.5 rounded-md bg-[#131720] border border-white/[0.09] text-[11px] font-mono text-slate-200 outline-none"
+                    className="w-full px-2.5 py-1.5 rounded bg-[#1D1713] border border-[#382D24] text-[11px] font-mono text-[#DFD6C7] outline-none"
                   />
                 </div>
               )}
@@ -1391,7 +1390,7 @@ export function LeadInspectorDrawer({
                 type="button"
                 disabled={isAIAnalyzing}
                 onClick={() => onRunAIAnalysis()}
-                className="w-full py-1.5 px-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-mono text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50"
+                className="w-full py-2 px-3 rounded-md bg-[#C2AD88] hover:bg-[#D1BE9B] text-[#181411] font-mono text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50"
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>
@@ -1404,23 +1403,22 @@ export function LeadInspectorDrawer({
 
             {aiReport && (
               <div className="space-y-3">
-                {/* Predicted Alternate Handles / Emails */}
                 {aiReport.predictedLeads && aiReport.predictedLeads.length > 0 && (
-                  <div className="p-3 rounded-xl bg-[#131720] border border-white/[0.07] space-y-2">
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-sky-400 font-semibold">
+                  <div className="p-3 rounded-lg bg-[#211A15] border border-[#342A21] space-y-2">
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-[#C5B08B] font-semibold">
                       Predicted Alternate Handles & Emails
                     </div>
                     <div className="space-y-1.5">
                       {aiReport.predictedLeads.map((lead, idx) => (
                         <div
                           key={idx}
-                          className="flex items-center justify-between gap-2 p-2 rounded-lg bg-[#090B10] border border-white/[0.06]"
+                          className="flex items-center justify-between gap-2 p-2 rounded bg-[#14100D] border border-[#2F251D]"
                         >
                           <div className="min-w-0">
-                            <div className="text-xs font-mono font-semibold text-slate-100 truncate">
+                            <div className="text-xs font-mono font-semibold text-[#EAE2D6] truncate">
                               {lead.value}
                             </div>
-                            <div className="text-[10px] text-slate-400 truncate tabular-nums">
+                            <div className="text-[10px] text-[#9E9182] truncate tabular-nums">
                               {lead.reason} ({Math.round(lead.confidence * 100)}%)
                             </div>
                           </div>
@@ -1432,7 +1430,7 @@ export function LeadInspectorDrawer({
                                 (lead.leadType as EntityType) || 'username'
                               )
                             }
-                            className="px-2 py-1 rounded-md bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-200 font-mono text-[10px] font-medium flex-shrink-0 transition-colors"
+                            className="px-2 py-1 rounded bg-[#8A724C]/22 hover:bg-[#8A724C]/35 border border-[#9A7F54]/45 text-[#D8C29D] font-mono text-[10px] font-medium flex-shrink-0 transition-colors"
                           >
                             Hunt →
                           </button>
@@ -1442,29 +1440,28 @@ export function LeadInspectorDrawer({
                   </div>
                 )}
 
-                {/* AI Suggested Custom Dorks */}
                 {aiReport.suggestedDorks && aiReport.suggestedDorks.length > 0 && (
-                  <div className="p-3 rounded-xl bg-[#131720] border border-white/[0.07] space-y-2">
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-sky-400 font-semibold">
+                  <div className="p-3 rounded-lg bg-[#211A15] border border-[#342A21] space-y-2">
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-[#C5B08B] font-semibold">
                       AI-Crafted Tactical Dorks
                     </div>
                     <div className="space-y-2">
                       {aiReport.suggestedDorks.map((dork, idx) => (
                         <div
                           key={idx}
-                          className="p-2 rounded-lg bg-[#090B10] border border-white/[0.06] space-y-1.5"
+                          className="p-2 rounded bg-[#14100D] border border-[#2F251D] space-y-1.5"
                         >
-                          <div className="text-[11px] font-semibold text-slate-100">
+                          <div className="text-[11px] font-semibold text-[#EAE2D6]">
                             {dork.title}
                           </div>
-                          <div className="text-[10px] text-slate-400">{dork.description}</div>
-                          <div className="font-mono text-[10px] text-sky-300 break-all select-all">
+                          <div className="text-[10px] text-[#9E9182]">{dork.description}</div>
+                          <div className="font-mono text-[10px] text-[#D8C29D] break-all select-all">
                             {dork.query}
                           </div>
                           <button
                             type="button"
                             onClick={() => launchGoogleDork(dork.query)}
-                            className="w-full py-1 px-2 rounded bg-white/[0.05] hover:bg-white/[0.09] border border-white/[0.08] text-slate-200 font-mono text-[10px] font-medium"
+                            className="w-full py-1 px-2 rounded bg-[#261E18] hover:bg-[#30261E] border border-[#3C3026] text-[#DFD6C7] font-mono text-[10px] font-medium"
                           >
                             Launch Google Dork ↗
                           </button>
@@ -1474,15 +1471,14 @@ export function LeadInspectorDrawer({
                   </div>
                 )}
 
-                {/* Executive Dossier Synthesis */}
-                <div className="p-3 rounded-xl bg-[#131720] border border-white/[0.07] space-y-1.5">
-                  <div className="flex items-center justify-between text-[10px] font-mono text-slate-400">
-                    <span className="uppercase font-semibold text-sky-400">
+                <div className="p-3 rounded-lg bg-[#211A15] border border-[#342A21] space-y-1.5">
+                  <div className="flex items-center justify-between text-[10px] font-mono text-[#9E9182]">
+                    <span className="uppercase font-semibold text-[#C5B08B]">
                       Detective Synthesis
                     </span>
                     <span>Model: {aiReport.model}</span>
                   </div>
-                  <p className="text-[11px] text-slate-200 whitespace-pre-line leading-relaxed">
+                  <p className="text-[11px] text-[#DFD6C7] whitespace-pre-line leading-relaxed">
                     {aiReport.executiveSummary}
                   </p>
                 </div>
@@ -1509,25 +1505,25 @@ export function LeadInspectorDrawer({
               setPinNotes('');
               onTabChange('node');
             }}
-            className="p-3.5 rounded-xl bg-[#131720] border border-white/[0.07] space-y-3"
+            className="p-3.5 rounded-lg bg-[#211A15] border border-[#342A21] space-y-3"
           >
-            <div className="text-xs font-semibold text-slate-100 flex items-center gap-1.5">
-              <Pin className="w-3.5 h-3.5 text-amber-400" />
+            <div className="text-xs font-semibold text-[#EAE2D6] flex items-center gap-1.5">
+              <Pin className="w-3.5 h-3.5 text-[#C5B08B]" />
               <span>Pin Manual Clue to Caseboard</span>
             </div>
-            <p className="text-[11px] text-slate-400 leading-relaxed">
+            <p className="text-[11px] text-[#A69989] leading-relaxed">
               Found a username, email, company, or friend&apos;s handle from an Instagram story or
               Google Dork? Pin it directly onto the board and chain your next scan from it.
             </p>
 
             <div>
-              <label className="block text-[10px] font-mono text-slate-400 mb-1">
+              <label className="block text-[10px] font-mono text-[#9E9182] mb-1">
                 Clue Type:
               </label>
               <select
                 value={pinType}
                 onChange={(e) => setPinType(e.target.value as EntityType)}
-                className="w-full px-2.5 py-1.5 rounded-md bg-[#090B10] border border-white/[0.1] text-xs font-mono text-slate-100 outline-none focus:border-sky-400/60"
+                className="w-full px-2.5 py-1.5 rounded-md bg-[#100D0B] border border-[#382D24] text-xs font-mono text-[#EAE2D6] outline-none focus:border-[#9A7F54]"
               >
                 <option value="username">Username or Full Real Name (e.g. Almakius Felix...)</option>
                 <option value="email">Email Address</option>
@@ -1539,7 +1535,7 @@ export function LeadInspectorDrawer({
             </div>
 
             <div>
-              <label className="block text-[10px] font-mono text-slate-400 mb-1">
+              <label className="block text-[10px] font-mono text-[#9E9182] mb-1">
                 Clue Value (Required):
               </label>
               <input
@@ -1548,12 +1544,12 @@ export function LeadInspectorDrawer({
                 value={pinValue}
                 onChange={(e) => setPinValue(e.target.value)}
                 placeholder="e.g. budi.santoso99 or budi@company.com"
-                className="w-full px-2.5 py-1.5 rounded-md bg-[#090B10] border border-white/[0.1] text-xs font-mono text-slate-100 outline-none focus:border-sky-400/60"
+                className="w-full px-2.5 py-1.5 rounded-md bg-[#100D0B] border border-[#382D24] text-xs font-mono text-[#EAE2D6] outline-none focus:border-[#9A7F54]"
               />
             </div>
 
             <div>
-              <label className="block text-[10px] font-mono text-slate-400 mb-1">
+              <label className="block text-[10px] font-mono text-[#9E9182] mb-1">
                 Custom Label (Optional):
               </label>
               <input
@@ -1561,12 +1557,12 @@ export function LeadInspectorDrawer({
                 value={pinLabel}
                 onChange={(e) => setPinLabel(e.target.value)}
                 placeholder="e.g. Private IG found in friend's comment"
-                className="w-full px-2.5 py-1.5 rounded-md bg-[#090B10] border border-white/[0.1] text-xs font-mono text-slate-100 outline-none focus:border-sky-400/60"
+                className="w-full px-2.5 py-1.5 rounded-md bg-[#100D0B] border border-[#382D24] text-xs font-mono text-[#EAE2D6] outline-none focus:border-[#9A7F54]"
               />
             </div>
 
             <div>
-              <label className="block text-[10px] font-mono text-slate-400 mb-1">
+              <label className="block text-[10px] font-mono text-[#9E9182] mb-1">
                 Detective Notes:
               </label>
               <textarea
@@ -1574,16 +1570,16 @@ export function LeadInspectorDrawer({
                 value={pinNotes}
                 onChange={(e) => setPinNotes(e.target.value)}
                 placeholder="Where did you find this clue?"
-                className="w-full px-2.5 py-1.5 rounded-md bg-[#090B10] border border-white/[0.1] text-xs font-mono text-slate-100 outline-none focus:border-sky-400/60"
+                className="w-full px-2.5 py-1.5 rounded-md bg-[#100D0B] border border-[#382D24] text-xs font-mono text-[#EAE2D6] outline-none focus:border-[#9A7F54]"
               />
             </div>
 
             <div className="space-y-2 pt-1">
               <button
                 type="submit"
-                className="w-full py-2 px-3 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.12] text-slate-100 font-mono text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
+                className="w-full py-2 px-3 rounded-md bg-[#2A211A] hover:bg-[#362A21] border border-[#4A3B2E] text-[#EAE2D6] font-mono text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
               >
-                <Pin className="w-3.5 h-3.5 text-amber-400" />
+                <Pin className="w-3.5 h-3.5 text-[#C5B08B]" />
                 <span>Pin Clue onto Board & Connect</span>
               </button>
 
@@ -1606,7 +1602,7 @@ export function LeadInspectorDrawer({
                   onTabChange('node');
                   onPivotLead(val, pinType, undefined, selectedNode?.id);
                 }}
-                className="w-full py-2 px-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-mono text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50"
+                className="w-full py-2 px-3 rounded-md bg-[#C2AD88] hover:bg-[#D1BE9B] text-[#181411] font-mono text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50"
               >
                 <Crosshair className="w-3.5 h-3.5" />
                 <span>Pin Clue & Immediately Chain Deep OSINT Scan →</span>

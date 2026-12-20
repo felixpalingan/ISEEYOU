@@ -11,8 +11,8 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     return (
       <div
         className={cn(
-          'flex items-center bg-vsc-canvas border border-vsc-border rounded px-2.5 py-1 transition-colors duration-150',
-          'focus-within:border-vsc-borderFocus focus-within:ring-1 focus-within:ring-vsc-borderFocus',
+          'flex items-center bg-[#100D0B] border border-[#382D24] rounded px-2.5 py-1 transition-colors duration-150',
+          'focus-within:border-[#9A7F54] focus-within:ring-1 focus-within:ring-[#9A7F54]/30',
           disabled && 'opacity-50 cursor-not-allowed',
           className
         )}

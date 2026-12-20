@@ -14,6 +14,8 @@ import {
   Layers,
   Key,
   User,
+  Phone,
+  Archive,
   X,
   Radio,
   FolderOpen,
@@ -57,7 +59,6 @@ export function GraphContextMenu({
   const menuRef = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
 
-  // Auto-close on click outside or Escape
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(e.target as HTMLElement)) {
@@ -80,7 +81,6 @@ export function GraphContextMenu({
     };
   }, [onClose]);
 
-  // Adjust position to avoid screen edge clipping
   const adjustedX =
     typeof window !== 'undefined' ? Math.min(Math.max(10, x), window.innerWidth - 280) : x;
   const adjustedY =
@@ -99,7 +99,8 @@ export function GraphContextMenu({
       target.type === 'subdomain' ||
       target.type === 'ip' ||
       target.type === 'username' ||
-      target.type === 'email');
+      target.type === 'email' ||
+      target.type === 'phone');
 
   const pivotTargetValue =
     typeof target.metadata?.handle === 'string' && target.metadata.handle
@@ -135,19 +136,23 @@ export function GraphContextMenu({
     switch (target.type) {
       case 'subdomain':
       case 'domain':
-        return <Globe className="w-4 h-4 text-sky-400" />;
+        return <Globe className="w-4 h-4 text-[#BCC7D1]" />;
       case 'ip':
-        return <Server className="w-4 h-4 text-emerald-400" />;
+        return <Server className="w-4 h-4 text-[#9AB8A0]" />;
       case 'port':
-        return <Layers className="w-4 h-4 text-cyan-300" />;
+        return <Layers className="w-4 h-4 text-[#BCC7D1]" />;
       case 'breach':
       case 'secret':
-        return <Key className="w-4 h-4 text-amber-400" />;
+        return <Key className="w-4 h-4 text-[#D69A94]" />;
+      case 'phone':
+        return <Phone className="w-4 h-4 text-[#9AB8A0]" />;
+      case 'archive':
+        return <Archive className="w-4 h-4 text-[#D8C29D]" />;
       case 'username':
       case 'email':
-        return <User className="w-4 h-4 text-purple-400" />;
+        return <User className="w-4 h-4 text-[#C5B08B]" />;
       default:
-        return <Globe className="w-4 h-4 text-vsc-keyword" />;
+        return <Globe className="w-4 h-4 text-[#C5B08B]" />;
     }
   };
 
@@ -155,18 +160,18 @@ export function GraphContextMenu({
     <div
       ref={menuRef}
       style={{ left: `${adjustedX}px`, top: `${adjustedY}px` }}
-      className="fixed z-50 w-64 bg-vsc-dropdown border border-vsc-border rounded shadow-2xl shadow-black/80 font-mono text-xs text-vsc-text select-none animate-in fade-in duration-150 overflow-hidden divide-y divide-vsc-border/60"
+      className="fixed z-50 w-64 bg-[#1D1713] border border-[#362B22] rounded-md shadow-2xl shadow-black/80 font-mono text-xs text-[#D6CEC2] select-none overflow-hidden divide-y divide-[#342A21]"
     >
-      {/* 1. Header: Entity Target Preview */}
-      <div className="p-2.5 bg-vsc-sidebar flex items-start justify-between gap-2">
+      {/* Header */}
+      <div className="p-2.5 bg-[#17120F] flex items-start justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
-          <div className="p-1 rounded bg-vsc-canvas border border-vsc-borderSubtle">
+          <div className="p-1 rounded bg-[#241D17] border border-[#3A2E24]">
             {getTypeIcon()}
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="text-[10px] uppercase font-bold text-vsc-muted truncate">
-                {target.isCluster ? 'cluster' : target.type}
+              <span className="text-[10px] uppercase font-bold text-[#9E9182] truncate">
+                {target.isCluster ? 'folder' : target.type}
               </span>
               {target.severity && (
                 <Badge variant={target.severity as any} size="xs" className="uppercase font-bold">
@@ -175,7 +180,7 @@ export function GraphContextMenu({
               )}
             </div>
             <div
-              className="font-bold text-vsc-bright text-xs truncate max-w-[160px]"
+              className="font-bold text-[#EAE2D6] text-xs truncate max-w-[160px]"
               title={target.value}
             >
               {target.label || target.value}
@@ -185,22 +190,21 @@ export function GraphContextMenu({
 
         <button
           onClick={onClose}
-          className="text-vsc-muted hover:text-vsc-bright p-0.5 rounded hover:bg-vsc-panel"
+          className="text-[#9E9182] hover:text-[#EAE2D6] p-0.5 rounded hover:bg-[#261E18]"
         >
           <X className="w-3.5 h-3.5" />
         </button>
       </div>
 
-      {/* 2. Primary Actions */}
+      {/* Primary Actions */}
       <div className="p-1 space-y-0.5">
-        {/* Direct Open URL if social profile / web URL */}
         {profileUrl && (
           <a
             href={profileUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={onClose}
-            className="w-full text-left px-2.5 py-1.5 rounded bg-emerald-950/40 hover:bg-emerald-600 text-emerald-300 hover:text-white flex items-center justify-between group transition-colors border border-emerald-700/40"
+            className="w-full text-left px-2.5 py-1.5 rounded bg-[#46634B]/20 hover:bg-[#46634B]/35 text-[#9AB8A0] hover:text-[#EAE2D6] flex items-center justify-between group transition-colors border border-[#46634B]/40"
           >
             <span className="flex items-center gap-2 font-semibold">
               <ExternalLink className="w-3.5 h-3.5" />
@@ -210,15 +214,14 @@ export function GraphContextMenu({
           </a>
         )}
 
-        {/* Cluster Toggle OR Inspect Node OR Pivot */}
         {target.isCluster && target.clusterId ? (
           <button
             onClick={handleExecutePivot}
-            className="w-full text-left px-2.5 py-1.5 rounded hover:bg-vsc-accent-blue hover:text-white flex items-center justify-between group transition-colors"
+            className="w-full text-left px-2.5 py-1.5 rounded hover:bg-[#2A211A] hover:text-[#EAE2D6] flex items-center justify-between group transition-colors"
           >
             <span className="flex items-center gap-2 font-semibold">
-              <FolderOpen className="w-3.5 h-3.5 text-sky-400 group-hover:text-white" />
-              <span>Expand / Collapse Cluster</span>
+              <FolderOpen className="w-3.5 h-3.5 text-[#C5B08B]" />
+              <span>Expand / Collapse Folder</span>
             </span>
           </button>
         ) : (
@@ -229,10 +232,10 @@ export function GraphContextMenu({
                   onInspectNode();
                   onClose();
                 }}
-                className="w-full text-left px-2.5 py-1.5 rounded hover:bg-vsc-panel hover:text-vsc-bright flex items-center justify-between group transition-colors"
+                className="w-full text-left px-2.5 py-1.5 rounded hover:bg-[#2A211A] hover:text-[#EAE2D6] flex items-center justify-between group transition-colors"
               >
                 <span className="flex items-center gap-2 font-semibold">
-                  <Eye className="w-3.5 h-3.5 text-sky-400" />
+                  <Eye className="w-3.5 h-3.5 text-[#C5B08B]" />
                   <span>Inspect Node & Step Modules</span>
                 </span>
               </button>
@@ -241,13 +244,13 @@ export function GraphContextMenu({
             {isPivotableType && (
               <button
                 onClick={handleExecutePivot}
-                className="w-full text-left px-2.5 py-1.5 rounded hover:bg-vsc-accent-blue hover:text-white flex items-center justify-between group transition-colors"
+                className="w-full text-left px-2.5 py-1.5 rounded hover:bg-[#7C2D28] hover:text-[#F2EBE0] flex items-center justify-between group transition-colors"
               >
                 <span className="flex items-center gap-2 font-semibold">
-                  <Radio className="w-3.5 h-3.5 text-vsc-accent-blue group-hover:text-white animate-pulse" />
+                  <Radio className="w-3.5 h-3.5 text-[#D69A94] group-hover:text-[#F2EBE0]" />
                   <span>Pivot on this Entity</span>
                 </span>
-                <span className="text-[9px] bg-vsc-panel group-hover:bg-blue-900/60 text-vsc-muted group-hover:text-white px-1.5 py-0.5 rounded border border-vsc-border/40 font-bold">
+                <span className="text-[9px] bg-[#14100D] text-[#C4B8A8] group-hover:text-[#F2EBE0] px-1.5 py-0.5 rounded border border-[#3A2E24] font-bold">
                   {pivotTargetValue.slice(0, 12)}
                 </span>
               </button>
@@ -255,43 +258,40 @@ export function GraphContextMenu({
           </>
         )}
 
-        {/* Copy value */}
         <button
           onClick={handleCopy}
-          className="w-full text-left px-2.5 py-1.5 rounded hover:bg-vsc-panel hover:text-vsc-bright flex items-center gap-2 transition-colors"
+          className="w-full text-left px-2.5 py-1.5 rounded hover:bg-[#2A211A] hover:text-[#EAE2D6] flex items-center gap-2 transition-colors"
         >
           {copied ? (
-            <Check className="w-3.5 h-3.5 text-vsc-success" />
+            <Check className="w-3.5 h-3.5 text-[#9AB8A0]" />
           ) : (
-            <Copy className="w-3.5 h-3.5 text-vsc-muted" />
+            <Copy className="w-3.5 h-3.5 text-[#9E9182]" />
           )}
           <span>{copied ? 'Copied to Clipboard!' : 'Copy Entity Value'}</span>
         </button>
 
-        {/* Inspect findings if available */}
         {hasFindings && onInspectFindings && (
           <button
             onClick={() => {
               onInspectFindings();
               onClose();
             }}
-            className="w-full text-left px-2.5 py-1.5 rounded hover:bg-vsc-panel hover:text-vsc-critical flex items-center gap-2 transition-colors"
+            className="w-full text-left px-2.5 py-1.5 rounded hover:bg-[#7F2522]/25 text-[#D69A94] flex items-center gap-2 transition-colors"
           >
-            <ShieldAlert className="w-3.5 h-3.5 text-vsc-critical" />
+            <ShieldAlert className="w-3.5 h-3.5 text-[#D69A94]" />
             <span className="font-semibold">Inspect Findings & Playbook</span>
           </button>
         )}
       </div>
 
-      {/* 3. External OSINT Threat Intelligence Pivots (Context-Aware) */}
+      {/* External OSINT Pivots */}
       {!target.isCluster && (
-        <div className="p-1.5 bg-vsc-canvas/40">
-          <div className="px-2 py-1 text-[10px] font-bold uppercase text-vsc-muted tracking-wider">
+        <div className="p-1.5 bg-[#15110E]">
+          <div className="px-2 py-1 text-[10px] font-bold uppercase text-[#8F8375] tracking-wider">
             External Threat Intel Links
           </div>
 
           <div className="space-y-0.5">
-            {/* Domain / Subdomain / IP External Links */}
             {(target.type === 'domain' || target.type === 'subdomain' || target.type === 'ip') && (
               <>
                 <a
@@ -299,13 +299,13 @@ export function GraphContextMenu({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={onClose}
-                  className="px-2 py-1 rounded hover:bg-vsc-panel hover:text-vsc-bright flex items-center justify-between text-vsc-text transition-colors group"
+                  className="px-2 py-1 rounded hover:bg-[#261E18] hover:text-[#EAE2D6] flex items-center justify-between text-[#D6CEC2] transition-colors group"
                 >
                   <span className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#9E3D37]" />
                     <span>Shodan Host Intel</span>
                   </span>
-                  <ExternalLink className="w-3 h-3 text-vsc-muted group-hover:text-vsc-bright" />
+                  <ExternalLink className="w-3 h-3 text-[#8F8375] group-hover:text-[#EAE2D6]" />
                 </a>
 
                 <a
@@ -313,18 +313,17 @@ export function GraphContextMenu({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={onClose}
-                  className="px-2 py-1 rounded hover:bg-vsc-panel hover:text-vsc-bright flex items-center justify-between text-vsc-text transition-colors group"
+                  className="px-2 py-1 rounded hover:bg-[#261E18] hover:text-[#EAE2D6] flex items-center justify-between text-[#D6CEC2] transition-colors group"
                 >
                   <span className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#687A8A]" />
                     <span>VirusTotal Scanner</span>
                   </span>
-                  <ExternalLink className="w-3 h-3 text-vsc-muted group-hover:text-vsc-bright" />
+                  <ExternalLink className="w-3 h-3 text-[#8F8375] group-hover:text-[#EAE2D6]" />
                 </a>
               </>
             )}
 
-            {/* Domain / Subdomain / Profile URL Wayback History */}
             {(target.type === 'domain' || target.type === 'subdomain' || profileUrl) && (
               <a
                 href={`https://web.archive.org/web/*/${encodeURIComponent(
@@ -333,51 +332,48 @@ export function GraphContextMenu({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={onClose}
-                className="px-2 py-1 rounded hover:bg-vsc-panel hover:text-vsc-bright flex items-center justify-between text-vsc-text transition-colors group"
+                className="px-2 py-1 rounded hover:bg-[#261E18] hover:text-[#EAE2D6] flex items-center justify-between text-[#D6CEC2] transition-colors group"
               >
                 <span className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#B09366]" />
                   <span>Wayback Machine Archive</span>
                 </span>
-                <ExternalLink className="w-3 h-3 text-vsc-muted group-hover:text-vsc-bright" />
+                <ExternalLink className="w-3 h-3 text-[#8F8375] group-hover:text-[#EAE2D6]" />
               </a>
             )}
 
-            {/* crt.sh if domain/subdomain */}
             {(target.type === 'domain' || target.type === 'subdomain') && (
               <a
                 href={`https://crt.sh/?q=${encodeURIComponent(target.value)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={onClose}
-                className="px-2 py-1 rounded hover:bg-vsc-panel hover:text-vsc-bright flex items-center justify-between text-vsc-text transition-colors group"
+                className="px-2 py-1 rounded hover:bg-[#261E18] hover:text-[#EAE2D6] flex items-center justify-between text-[#D6CEC2] transition-colors group"
               >
                 <span className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#7A8C9C]" />
                   <span>crt.sh Certificates</span>
                 </span>
-                <ExternalLink className="w-3 h-3 text-vsc-muted group-hover:text-vsc-bright" />
+                <ExternalLink className="w-3 h-3 text-[#8F8375] group-hover:text-[#EAE2D6]" />
               </a>
             )}
 
-            {/* BGP View if IP */}
             {target.type === 'ip' && (
               <a
                 href={`https://bgp.he.net/ip/${encodeURIComponent(target.value)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={onClose}
-                className="px-2 py-1 rounded hover:bg-vsc-panel hover:text-vsc-bright flex items-center justify-between text-vsc-text transition-colors group"
+                className="px-2 py-1 rounded hover:bg-[#261E18] hover:text-[#EAE2D6] flex items-center justify-between text-[#D6CEC2] transition-colors group"
               >
                 <span className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#5E7862]" />
                   <span>HE BGP Toolkit</span>
                 </span>
-                <ExternalLink className="w-3 h-3 text-vsc-muted group-hover:text-vsc-bright" />
+                <ExternalLink className="w-3 h-3 text-[#8F8375] group-hover:text-[#EAE2D6]" />
               </a>
             )}
 
-            {/* Username / Email OSINT Dorks */}
             {(target.type === 'username' || target.type === 'email') && (
               <>
                 <a
@@ -387,13 +383,13 @@ export function GraphContextMenu({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={onClose}
-                  className="px-2 py-1 rounded hover:bg-vsc-panel hover:text-vsc-bright flex items-center justify-between text-vsc-text transition-colors group"
+                  className="px-2 py-1 rounded hover:bg-[#261E18] hover:text-[#EAE2D6] flex items-center justify-between text-[#D6CEC2] transition-colors group"
                 >
                   <span className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#9A7F54]" />
                     <span>Google Exact Handle Dork</span>
                   </span>
-                  <ExternalLink className="w-3 h-3 text-vsc-muted group-hover:text-vsc-bright" />
+                  <ExternalLink className="w-3 h-3 text-[#8F8375] group-hover:text-[#EAE2D6]" />
                 </a>
                 <a
                   href={`https://github.com/search?q=${encodeURIComponent(
@@ -402,18 +398,17 @@ export function GraphContextMenu({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={onClose}
-                  className="px-2 py-1 rounded hover:bg-vsc-panel hover:text-vsc-bright flex items-center justify-between text-vsc-text transition-colors group"
+                  className="px-2 py-1 rounded hover:bg-[#261E18] hover:text-[#EAE2D6] flex items-center justify-between text-[#D6CEC2] transition-colors group"
                 >
                   <span className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#687A8A]" />
                     <span>GitHub User Search</span>
                   </span>
-                  <ExternalLink className="w-3 h-3 text-vsc-muted group-hover:text-vsc-bright" />
+                  <ExternalLink className="w-3 h-3 text-[#8F8375] group-hover:text-[#EAE2D6]" />
                 </a>
               </>
             )}
 
-            {/* Port Reference Links */}
             {target.type === 'port' && (
               <a
                 href={`https://www.speedguide.net/port.php?port=${encodeURIComponent(
@@ -422,13 +417,13 @@ export function GraphContextMenu({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={onClose}
-                className="px-2 py-1 rounded hover:bg-vsc-panel hover:text-vsc-bright flex items-center justify-between text-vsc-text transition-colors group"
+                className="px-2 py-1 rounded hover:bg-[#261E18] hover:text-[#EAE2D6] flex items-center justify-between text-[#D6CEC2] transition-colors group"
               >
                 <span className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#7A8C9C]" />
                   <span>SpeedGuide Port {target.value} DB</span>
                 </span>
-                <ExternalLink className="w-3 h-3 text-vsc-muted group-hover:text-vsc-bright" />
+                <ExternalLink className="w-3 h-3 text-[#8F8375] group-hover:text-[#EAE2D6]" />
               </a>
             )}
           </div>

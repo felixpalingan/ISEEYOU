@@ -97,19 +97,19 @@ export function TargetDossierCard({
     <aside
       data-testid="target-dossier-card"
       className={cn(
-        'flex flex-col bg-[#0F1219]/95 backdrop-blur-xl border border-white/[0.08] rounded-xl shadow-2xl overflow-hidden text-xs text-slate-200 select-none z-20 transition-all',
+        'flex flex-col bg-[#1A1512]/96 backdrop-blur-md border border-[#362B22] rounded-lg shadow-2xl overflow-hidden text-xs text-[#D6CEC2] select-none z-20 transition-all',
         isCollapsed ? 'w-[220px]' : 'w-[305px] max-h-[calc(100vh-90px)]'
       )}
     >
       {/* Header Bar */}
-      <div className="px-3 py-2 bg-[#131720] border-b border-white/[0.07] flex items-center justify-between">
+      <div className="px-3 py-2 bg-[#15110E] border-b border-[#342A21] flex items-center justify-between">
         <div className="flex items-center gap-1.5 min-w-0">
-          <Fingerprint className="w-3.5 h-3.5 text-sky-400 flex-shrink-0" />
-          <span className="font-mono text-[11px] font-semibold tracking-wider uppercase text-slate-100 truncate">
+          <Fingerprint className="w-3.5 h-3.5 text-[#C5B08B] flex-shrink-0" />
+          <span className="font-mono text-[11px] font-semibold tracking-wider uppercase text-[#EAE2D6] truncate">
             Target Dossier
           </span>
           {isScanning && (
-            <span className="text-[9px] px-1 py-0.2 rounded bg-sky-500/15 border border-sky-500/30 text-sky-300 font-mono">
+            <span className="text-[9px] px-1 py-0.2 rounded bg-[#7C2D28]/25 border border-[#7C2D28]/50 text-[#DFABA6] font-mono">
               ACTIVE
             </span>
           )}
@@ -120,8 +120,8 @@ export function TargetDossierCard({
             onClick={() => setShowPhotoInput((prev) => !prev)}
             className={`p-1 rounded-md transition-colors ${
               showPhotoInput
-                ? 'bg-sky-500/20 text-sky-300'
-                : 'hover:bg-white/[0.06] text-slate-400 hover:text-white'
+                ? 'bg-[#8A724C]/25 text-[#D8C29D]'
+                : 'hover:bg-[#261E18] text-[#9E9182] hover:text-[#EAE2D6]'
             }`}
             title="Paste custom target photo URL for Reverse Image Search"
           >
@@ -130,7 +130,7 @@ export function TargetDossierCard({
           <button
             type="button"
             onClick={toggleCollapse}
-            className="p-1 rounded-md hover:bg-white/[0.06] text-slate-400 hover:text-white transition-colors"
+            className="p-1 rounded-md hover:bg-[#261E18] text-[#9E9182] hover:text-[#EAE2D6] transition-colors"
             title={isCollapsed ? 'Expand Dossier' : 'Minimize Dossier'}
           >
             {isCollapsed ? <ChevronDown className="w-4 h-4" /> : <ChevronUp className="w-4 h-4" />}
@@ -140,69 +140,91 @@ export function TargetDossierCard({
 
       {!isCollapsed && (
         <>
-          {/* Target Identity Hero Section */}
-          <div className="p-2.5 border-b border-white/[0.06] bg-[#0B0E14]/60">
-            <div className="flex items-start gap-2.5">
-              {/* Compact Avatar with Strict Max Bounds */}
-              <div className="relative group flex-shrink-0">
-                {activeAvatar ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={activeAvatar}
-                    alt={primaryName}
-                    className="w-9 h-9 max-w-[36px] max-h-[36px] rounded-lg object-cover border border-white/[0.14] shadow-sm bg-[#131720]"
-                  />
-                ) : (
-                  <div className="w-9 h-9 max-w-[36px] max-h-[36px] rounded-lg bg-[#141821] border border-white/[0.09] flex items-center justify-center text-sky-300 font-semibold text-xs font-mono">
-                    {primaryName.slice(0, 2).toUpperCase()}
-                  </div>
-                )}
+          {/* Target Identity Hero Section (Tilted Bone-Paper Polaroid + Oxblood Risk Meter) */}
+          <div className="p-3 border-b border-[#342A21] bg-[#14100D]/70">
+            <div className="flex items-start gap-3">
+              {/* Tilted Bone-Paper Polaroid Avatar Frame */}
+              <div className="relative group flex-shrink-0 w-14 h-16 p-1 pb-3 bg-[#E6DDD0] border border-[#C8BCA6] shadow-md rounded-[2px] -rotate-2 hover:rotate-0 transition-transform">
+                <div className="w-full h-full bg-[#24211E] overflow-hidden flex items-center justify-center rounded-[1px]">
+                  {activeAvatar ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={activeAvatar}
+                      alt={primaryName}
+                      className="w-full h-full object-cover grayscale contrast-105 sepia-[0.12] group-hover:grayscale-0 transition-all"
+                    />
+                  ) : (
+                    <svg
+                      viewBox="0 0 80 80"
+                      className="w-9 h-9 text-[#695F54]"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <circle cx="40" cy="28" r="14" />
+                      <path d="M14 74 C16 52, 26 44, 40 44 C54 44, 64 52, 66 74 Z" />
+                    </svg>
+                  )}
+                </div>
               </div>
 
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-1">
-                  <div className="text-xs font-semibold text-slate-100 truncate">{primaryName}</div>
+                  <div className="text-xs font-semibold text-[#EAE2D6] truncate">{primaryName}</div>
                   <button
                     type="button"
                     onClick={() => handleCopyText('primary-name', primaryName)}
-                    className="p-0.5 text-slate-400 hover:text-slate-200 transition-colors flex-shrink-0"
+                    className="p-0.5 text-[#9E9182] hover:text-[#EAE2D6] transition-colors flex-shrink-0"
                     title="Copy target name/handle"
                   >
                     {copiedItem === 'primary-name' ? (
-                      <Check className="w-3 h-3 text-emerald-400" />
+                      <Check className="w-3 h-3 text-[#9AB8A0]" />
                     ) : (
                       <Copy className="w-3 h-3" />
                     )}
                   </button>
                 </div>
-                <div className="text-[10px] text-sky-400 font-mono truncate">
+                <div className="text-[10px] text-[#C5B08B] font-mono truncate">
                   {targetType === 'username' ? `@${dossier.primaryTarget}` : dossier.primaryTarget}
+                </div>
+
+                {/* Horizontal Matte Oxblood Risk Meter */}
+                <div className="mt-2 space-y-1">
+                  <div className="flex items-center justify-between text-[9px] font-mono uppercase tracking-wider">
+                    <span className="text-[#9E9182]">RISK</span>
+                    <span className="text-[#D69A94] font-semibold tabular-nums">{riskScore}/100</span>
+                  </div>
+                  <div className="w-full h-1.5 rounded-sm bg-[#100D0B] border border-[#2F251D] overflow-hidden">
+                    <div
+                      className="h-full bg-[#8A322D] transition-all duration-300"
+                      style={{ width: `${Math.min(100, Math.max(0, riskScore))}%` }}
+                    />
+                  </div>
                 </div>
 
                 {/* Discovered Aliases / Full Names */}
                 {dossier.fullNames.length > 1 && (
-                  <div className="text-[9px] text-slate-400 truncate mt-0.5">
+                  <div className="text-[9px] text-[#9E9182] truncate mt-1">
                     AKA: {dossier.fullNames.slice(1).join(', ')}
                   </div>
                 )}
 
                 {/* Location & Affiliation Badges */}
-                <div className="mt-1 flex flex-wrap gap-1">
+                <div className="mt-1.5 flex flex-wrap gap-1">
                   {dossier.locations.slice(0, 2).map((loc) => (
                     <span
                       key={loc}
-                      className="inline-flex items-center gap-1 text-[9px] px-1 py-0.2 rounded bg-white/[0.04] text-slate-300 border border-white/[0.07]"
+                      className="inline-flex items-center gap-1 text-[9px] px-1 py-0.2 rounded bg-[#241D17] text-[#CFC4B4] border border-[#382D24]"
                     >
-                      <MapPin className="w-2.5 h-2.5 text-slate-400" />
+                      <MapPin className="w-2.5 h-2.5 text-[#9E9182]" />
                       <span className="truncate max-w-[105px]">{loc}</span>
                     </span>
                   ))}
                   {dossier.organizations.slice(0, 2).map((org) => (
                     <span
                       key={org}
-                      className="inline-flex items-center gap-1 text-[9px] px-1 py-0.2 rounded bg-white/[0.04] text-slate-300 border border-white/[0.07]"
+                      className="inline-flex items-center gap-1 text-[9px] px-1 py-0.2 rounded bg-[#241D17] text-[#D8C29D] border border-[#382D24]"
                     >
-                      <Building2 className="w-2.5 h-2.5 text-amber-400/80" />
+                      <Building2 className="w-2.5 h-2.5 text-[#C5B08B]" />
                       <span className="truncate max-w-[105px]">{org}</span>
                     </span>
                   ))}
@@ -210,10 +232,10 @@ export function TargetDossierCard({
               </div>
             </div>
 
-            {/* Multi-Avatar Switcher (Compact Thumbnails) */}
+            {/* Multi-Avatar Switcher */}
             {dossier.avatars.length > 1 && !customPhotoUrl && (
               <div className="mt-2 flex items-center gap-1">
-                <span className="text-[9px] font-mono text-slate-400">Avatars:</span>
+                <span className="text-[9px] font-mono text-[#9E9182]">Avatars:</span>
                 {dossier.avatars.slice(0, 5).map((av, idx) => (
                   <button
                     key={av}
@@ -221,21 +243,21 @@ export function TargetDossierCard({
                     onClick={() => setSelectedAvatarIdx(idx)}
                     className={`w-5 h-5 max-w-[20px] max-h-[20px] rounded overflow-hidden border transition-all ${
                       selectedAvatarIdx === idx
-                        ? 'border-sky-400 ring-1 ring-sky-400/40'
-                        : 'border-white/[0.1] opacity-60 hover:opacity-100'
+                        ? 'border-[#C5B08B] ring-1 ring-[#9A7F54]/45'
+                        : 'border-[#3A2E24] opacity-60 hover:opacity-100'
                     }`}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={av} alt={`Avatar ${idx + 1}`} className="w-full h-full object-cover" />
+                    <img src={av} alt={`Avatar ${idx + 1}`} className="w-full h-full object-cover grayscale" />
                   </button>
                 ))}
               </div>
             )}
 
-            {/* Optional Custom Photo URL Input for Reverse Image Search */}
+            {/* Optional Custom Photo URL Input */}
             {showPhotoInput && (
-              <div className="mt-2.5 pt-2.5 border-t border-white/[0.06] space-y-1.5">
-                <label className="block text-[10px] font-mono text-slate-400">
+              <div className="mt-2.5 pt-2.5 border-t border-[#342A21] space-y-1.5">
+                <label className="block text-[10px] font-mono text-[#9E9182]">
                   Paste Target Photo URL (IG / LinkedIn / Avatar):
                 </label>
                 <div className="flex items-center gap-1.5">
@@ -244,13 +266,13 @@ export function TargetDossierCard({
                     value={customPhotoUrl}
                     onChange={(e) => setCustomPhotoUrl(e.target.value)}
                     placeholder="https://example.com/photo.jpg"
-                    className="flex-1 px-2 py-1 rounded bg-[#090B10] border border-white/[0.1] text-[11px] font-mono text-slate-100 outline-none focus:border-sky-400/60"
+                    className="flex-1 px-2 py-1 rounded bg-[#100D0B] border border-[#382D24] text-[11px] font-mono text-[#EAE2D6] outline-none focus:border-[#9A7F54]"
                   />
                   {customPhotoUrl && (
                     <button
                       type="button"
                       onClick={() => setCustomPhotoUrl('')}
-                      className="px-2 py-1 rounded bg-white/[0.05] text-[10px] font-mono text-slate-400 hover:text-white"
+                      className="px-2 py-1 rounded bg-[#221B16] text-[10px] font-mono text-[#9E9182] hover:text-[#EAE2D6]"
                     >
                       Reset
                     </button>
@@ -259,45 +281,45 @@ export function TargetDossierCard({
               </div>
             )}
 
-            {/* 1-Click Reverse Image Search Bar (Compact Inline Row) */}
+            {/* 1-Click Reverse Image Search Bar */}
             {activeAvatar && (
-              <div className="mt-2 pt-2 border-t border-white/[0.06] flex items-center justify-between gap-1 text-[10px] font-mono">
-                <span className="flex items-center gap-1 text-[9px] text-slate-400 flex-shrink-0">
-                  <Camera className="w-2.5 h-2.5 text-sky-400" />
+              <div className="mt-2 pt-2 border-t border-[#342A21] flex items-center justify-between gap-1 text-[10px] font-mono">
+                <span className="flex items-center gap-1 text-[9px] text-[#9E9182] flex-shrink-0">
+                  <Camera className="w-2.5 h-2.5 text-[#C5B08B]" />
                   <span>Reverse:</span>
                 </span>
                 <div className="flex items-center gap-1">
                   <button
                     type="button"
                     onClick={() => openReverseImageSearch('lens', activeAvatar)}
-                    className="px-2 py-0.5 rounded bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-slate-200 hover:text-white text-[9px] font-mono flex items-center gap-1 transition-colors"
+                    className="px-2 py-0.5 rounded bg-[#221B16] hover:bg-[#2C231C] border border-[#382D24] text-[#DFD6C7] text-[9px] font-mono transition-colors"
                     title="Find other accounts using this photo via Google Lens"
                   >
-                    <span>Lens</span>
+                    Lens
                   </button>
                   <button
                     type="button"
                     onClick={() => openReverseImageSearch('yandex', activeAvatar)}
-                    className="px-2 py-0.5 rounded bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-amber-300 hover:text-white text-[9px] font-mono flex items-center gap-1 transition-colors"
+                    className="px-2 py-0.5 rounded bg-[#221B16] hover:bg-[#2C231C] border border-[#382D24] text-[#D8C29D] text-[9px] font-mono transition-colors"
                     title="Face & photo matching via Yandex Images"
                   >
-                    <span>Yandex</span>
+                    Yandex
                   </button>
                   <button
                     type="button"
                     onClick={() => openReverseImageSearch('bing', activeAvatar)}
-                    className="px-2 py-0.5 rounded bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-slate-300 hover:text-white text-[9px] font-mono flex items-center gap-1 transition-colors"
+                    className="px-2 py-0.5 rounded bg-[#221B16] hover:bg-[#2C231C] border border-[#382D24] text-[#D6CEC2] text-[9px] font-mono transition-colors"
                     title="Visual search via Bing Images"
                   >
-                    <span>Bing</span>
+                    Bing
                   </button>
                   <button
                     type="button"
                     onClick={() => openReverseImageSearch('tineye', activeAvatar)}
-                    className="px-1.5 py-0.5 rounded bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-sky-300 hover:text-white text-[9px] font-mono flex items-center gap-0.5 transition-colors"
+                    className="px-1.5 py-0.5 rounded bg-[#221B16] hover:bg-[#2C231C] border border-[#382D24] text-[#BCC7D1] text-[9px] font-mono transition-colors"
                     title="Search via TinEye"
                   >
-                    <span>TinEye</span>
+                    TinEye
                   </button>
                 </div>
               </div>
@@ -305,17 +327,17 @@ export function TargetDossierCard({
           </div>
 
           {/* Sub-Navigation Tabs: Leads | Circle | History */}
-          <div className="grid grid-cols-3 border-b border-white/[0.07] bg-[#131720]/70 text-[11px] font-mono">
+          <div className="grid grid-cols-3 border-b border-[#342A21] bg-[#15110E] text-[11px] font-mono">
             <button
               type="button"
               onClick={() => setActiveTab('dossier')}
               className={`py-2 px-1 flex items-center justify-center gap-1.5 font-medium border-b-2 transition-colors tabular-nums ${
                 activeTab === 'dossier'
-                  ? 'border-sky-400 text-white bg-white/[0.03]'
-                  : 'border-transparent text-slate-400 hover:text-slate-200'
+                  ? 'border-[#C5B08B] text-[#EAE2D6] bg-[#211A15]'
+                  : 'border-transparent text-[#9E9182] hover:text-[#EAE2D6]'
               }`}
             >
-              <Layers className="w-3 h-3 text-sky-400" />
+              <Layers className="w-3 h-3 text-[#C5B08B]" />
               <span>Leads ({dossier.emails.length + dossier.socialProfiles.length})</span>
             </button>
             <button
@@ -323,11 +345,11 @@ export function TargetDossierCard({
               onClick={() => setActiveTab('circle')}
               className={`py-2 px-1 flex items-center justify-center gap-1.5 font-medium border-b-2 transition-colors tabular-nums ${
                 activeTab === 'circle'
-                  ? 'border-sky-400 text-white bg-white/[0.03]'
-                  : 'border-transparent text-slate-400 hover:text-slate-200'
+                  ? 'border-[#C5B08B] text-[#EAE2D6] bg-[#211A15]'
+                  : 'border-transparent text-[#9E9182] hover:text-[#EAE2D6]'
               }`}
             >
-              <Users className="w-3 h-3 text-emerald-400" />
+              <Users className="w-3 h-3 text-[#9AB8A0]" />
               <span>Circle ({dossier.associates.length})</span>
             </button>
             <button
@@ -335,11 +357,11 @@ export function TargetDossierCard({
               onClick={() => setActiveTab('timeline')}
               className={`py-2 px-1 flex items-center justify-center gap-1.5 font-medium border-b-2 transition-colors tabular-nums ${
                 activeTab === 'timeline'
-                  ? 'border-sky-400 text-white bg-white/[0.03]'
-                  : 'border-transparent text-slate-400 hover:text-slate-200'
+                  ? 'border-[#C5B08B] text-[#EAE2D6] bg-[#211A15]'
+                  : 'border-transparent text-[#9E9182] hover:text-[#EAE2D6]'
               }`}
             >
-              <Clock className="w-3 h-3 text-slate-400" />
+              <Clock className="w-3 h-3 text-[#9E9182]" />
               <span>History ({dossier.timeline.length})</span>
             </button>
           </div>
@@ -351,16 +373,16 @@ export function TargetDossierCard({
                 {/* Bio Quotes */}
                 {dossier.bios.length > 0 && (
                   <div className="space-y-1.5">
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-semibold">
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-[#9E9182] font-semibold">
                       Captured Bio
                     </div>
                     {dossier.bios.slice(0, 2).map((b, i) => (
                       <div
                         key={i}
-                        className="p-2.5 rounded-lg bg-[#131720] border border-white/[0.06] text-[11px] text-slate-300 leading-relaxed"
+                        className="p-2.5 rounded-md bg-[#211A15] border border-[#342A21] text-[11px] text-[#D6CEC2] leading-relaxed"
                       >
                         &ldquo;{b.text}&rdquo;
-                        <span className="block text-[9px] text-slate-400 font-mono mt-1">
+                        <span className="block text-[9px] text-[#8F8375] font-mono mt-1">
                           via {b.platform}
                         </span>
                       </div>
@@ -368,12 +390,12 @@ export function TargetDossierCard({
                   </div>
                 )}
 
-                {/* Real Full Names & Family / Campus Affiliations (With 1-Click Chain Button) */}
+                {/* Real Full Names & Family / Campus Affiliations */}
                 {(dossier.fullNames.length > 0 || dossier.organizations.length > 0) && (
                   <div className="space-y-1.5">
-                    <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-slate-400 font-semibold">
+                    <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-[#9E9182] font-semibold">
                       <span className="flex items-center gap-1.5">
-                        <User className="w-3 h-3 text-sky-400" />
+                        <User className="w-3 h-3 text-[#C5B08B]" />
                         Names, Family Clan & Affiliations (
                         {dossier.fullNames.length + dossier.organizations.length})
                       </span>
@@ -382,13 +404,13 @@ export function TargetDossierCard({
                       {dossier.fullNames.map((fn) => (
                         <div
                           key={`fn-${fn}`}
-                          className="flex items-center justify-between gap-2 p-2 rounded-lg bg-[#131720] border border-white/[0.08]"
+                          className="flex items-center justify-between gap-2 p-2 rounded-md bg-[#211A15] border border-[#342A21]"
                         >
                           <div className="min-w-0">
-                            <span className="block font-mono text-[11px] text-sky-200 font-medium truncate">
+                            <span className="block font-mono text-[11px] text-[#EAE2D6] font-medium truncate">
                               {fn}
                             </span>
-                            <span className="block text-[9px] font-mono text-slate-400">
+                            <span className="block text-[9px] font-mono text-[#8F8375]">
                               Real Name Lead (Family / Academic / Career Pivot)
                             </span>
                           </div>
@@ -401,7 +423,7 @@ export function TargetDossierCard({
                                 'social_presence_scanner',
                               ])
                             }
-                            className="px-2 py-0.5 rounded bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-200 text-[10px] font-mono font-medium flex items-center gap-1 flex-shrink-0 transition-colors"
+                            className="px-2 py-0.5 rounded bg-[#8A724C]/20 hover:bg-[#8A724C]/32 border border-[#9A7F54]/45 text-[#D8C29D] text-[10px] font-mono font-medium flex items-center gap-1 flex-shrink-0 transition-colors"
                             title="Run Deep Full-Name OSINT (Family Clan, Academic, Career & Derived Handles)"
                           >
                             <span>Chain</span>
@@ -412,13 +434,13 @@ export function TargetDossierCard({
                       {dossier.organizations.map((org) => (
                         <div
                           key={`org-${org}`}
-                          className="flex items-center justify-between gap-2 p-2 rounded-lg bg-[#131720] border border-white/[0.08]"
+                          className="flex items-center justify-between gap-2 p-2 rounded-md bg-[#211A15] border border-[#342A21]"
                         >
                           <div className="min-w-0">
-                            <span className="block font-mono text-[11px] text-emerald-200 font-medium truncate">
+                            <span className="block font-mono text-[11px] text-[#D8C29D] font-medium truncate">
                               {org}
                             </span>
-                            <span className="block text-[9px] font-mono text-slate-400">
+                            <span className="block text-[9px] font-mono text-[#8F8375]">
                               Organization / Campus / Clan Lead
                             </span>
                           </div>
@@ -431,7 +453,7 @@ export function TargetDossierCard({
                                 ['deep_profile_extractor', 'connection_mapper']
                               )
                             }
-                            className="px-2 py-0.5 rounded bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-200 text-[10px] font-mono font-medium flex items-center gap-1 flex-shrink-0 transition-colors"
+                            className="px-2 py-0.5 rounded bg-[#46634B]/22 hover:bg-[#46634B]/35 border border-[#46634B]/50 text-[#9AB8A0] text-[10px] font-mono font-medium flex items-center gap-1 flex-shrink-0 transition-colors"
                             title="Investigate this Organization / Family Clan"
                           >
                             <span>Chain</span>
@@ -443,12 +465,12 @@ export function TargetDossierCard({
                   </div>
                 )}
 
-                {/* Extracted Phone Numbers (With 1-Click WhatsApp / Telegram / Carrier Chain) */}
+                {/* Extracted Phone Numbers */}
                 {dossier.phones && dossier.phones.length > 0 && (
                   <div>
-                    <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-slate-400 font-semibold mb-1.5">
+                    <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-[#9E9182] font-semibold mb-1.5">
                       <span className="flex items-center gap-1.5">
-                        <Phone className="w-3 h-3 text-green-400" />
+                        <Phone className="w-3 h-3 text-[#9AB8A0]" />
                         Phone Numbers ({dossier.phones.length})
                       </span>
                     </div>
@@ -456,20 +478,20 @@ export function TargetDossierCard({
                       {dossier.phones.map((ph) => (
                         <div
                           key={`ph-${ph}`}
-                          className="flex items-center justify-between gap-2 p-2 rounded-lg bg-[#131720] border border-white/[0.08]"
+                          className="flex items-center justify-between gap-2 p-2 rounded-md bg-[#211A15] border border-[#342A21]"
                         >
                           <div className="min-w-0">
-                            <span className="block font-mono text-[11px] text-green-200 font-medium truncate">
+                            <span className="block font-mono text-[11px] text-[#9AB8A0] font-medium truncate">
                               {ph}
                             </span>
-                            <span className="block text-[9px] font-mono text-slate-400">
+                            <span className="block text-[9px] font-mono text-[#8F8375]">
                               Cellular / Messaging Lead
                             </span>
                           </div>
                           <button
                             type="button"
                             onClick={() => onPivotLead(ph, 'phone', ['phone_intel'])}
-                            className="px-2 py-0.5 rounded bg-green-500/15 hover:bg-green-500/25 border border-green-500/30 text-green-200 text-[10px] font-mono font-medium flex items-center gap-1 flex-shrink-0 transition-colors"
+                            className="px-2 py-0.5 rounded bg-[#46634B]/22 hover:bg-[#46634B]/35 border border-[#46634B]/50 text-[#9AB8A0] text-[10px] font-mono font-medium flex items-center gap-1 flex-shrink-0 transition-colors"
                             title="Trace carrier, WhatsApp & Telegram"
                           >
                             <span>Trace</span>
@@ -481,37 +503,37 @@ export function TargetDossierCard({
                   </div>
                 )}
 
-                {/* Extracted Emails (With 1-Click Trace / Pivot Button) */}
+                {/* Extracted Emails */}
                 <div>
-                  <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-slate-400 font-semibold mb-1.5">
+                  <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-[#9E9182] font-semibold mb-1.5">
                     <span className="flex items-center gap-1.5">
-                      <Mail className="w-3 h-3 text-amber-400" />
+                      <Mail className="w-3 h-3 text-[#C5B08B]" />
                       Extracted Emails ({dossier.emails.length})
                     </span>
                   </div>
                   {dossier.emails.length === 0 ? (
-                    <div className="text-[11px] text-slate-500 bg-[#131720]/50 rounded-lg p-2.5 border border-white/[0.05]">
-                      No emails uncovered yet. Run <strong className="text-slate-300">Deep Profile</strong> to scan GitHub commits.
+                    <div className="text-[11px] text-[#8F8375] bg-[#15110E] rounded-md p-2.5 border border-[#2F251D]">
+                      No emails uncovered yet. Run <strong className="text-[#D6CEC2]">Deep Profile</strong> to scan GitHub commits.
                     </div>
                   ) : (
                     <div className="space-y-1.5">
                       {dossier.emails.map((em) => (
                         <div
                           key={em}
-                          className="flex items-center justify-between gap-2 p-2 rounded-lg bg-[#131720] border border-white/[0.08]"
+                          className="flex items-center justify-between gap-2 p-2 rounded-md bg-[#211A15] border border-[#342A21]"
                         >
-                          <span className="font-mono text-[11px] text-amber-200/90 truncate">
+                          <span className="font-mono text-[11px] text-[#D8C29D] truncate">
                             {em}
                           </span>
                           <div className="flex items-center gap-1 flex-shrink-0">
                             <button
                               type="button"
                               onClick={() => handleCopyText(em, em)}
-                              className="p-1 rounded hover:bg-white/[0.06] text-slate-400 hover:text-white"
+                              className="p-1 rounded hover:bg-[#2C231C] text-[#9E9182] hover:text-[#EAE2D6]"
                               title="Copy email"
                             >
                               {copiedItem === em ? (
-                                <Check className="w-3 h-3 text-emerald-400" />
+                                <Check className="w-3 h-3 text-[#9AB8A0]" />
                               ) : (
                                 <Copy className="w-3 h-3" />
                               )}
@@ -524,7 +546,7 @@ export function TargetDossierCard({
                                   'breach_credential_hunter',
                                 ])
                               }
-                              className="px-2 py-0.5 rounded bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-200 text-[10px] font-mono font-medium flex items-center gap-1 transition-colors"
+                              className="px-2 py-0.5 rounded bg-[#7F2522]/22 hover:bg-[#7F2522]/35 border border-[#7F2522]/50 text-[#D69A94] text-[10px] font-mono font-medium flex items-center gap-1 transition-colors"
                               title="Trace this email across Gravatar, PGP Keyservers, GitHub & HIBP Breaches"
                             >
                               <span>Trace</span>
@@ -540,17 +562,17 @@ export function TargetDossierCard({
                 {/* Personal / Organization Domains */}
                 {dossier.domains.length > 0 && (
                   <div>
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-semibold mb-1.5 flex items-center gap-1.5">
-                      <Globe className="w-3 h-3 text-sky-400" />
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-[#9E9182] font-semibold mb-1.5 flex items-center gap-1.5">
+                      <Globe className="w-3 h-3 text-[#BCC7D1]" />
                       <span>Linked Domains ({dossier.domains.length})</span>
                     </div>
                     <div className="space-y-1">
                       {dossier.domains.map((dom) => (
                         <div
                           key={dom}
-                          className="flex items-center justify-between p-2 rounded-lg bg-[#131720] border border-white/[0.08]"
+                          className="flex items-center justify-between p-2 rounded-md bg-[#211A15] border border-[#342A21]"
                         >
-                          <span className="font-mono text-[11px] text-sky-200 truncate">
+                          <span className="font-mono text-[11px] text-[#BCC7D1] truncate">
                             {dom}
                           </span>
                           <button
@@ -561,7 +583,7 @@ export function TargetDossierCard({
                                 'ip_threat_intel',
                               ])
                             }
-                            className="px-2 py-0.5 rounded bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-200 text-[10px] font-mono font-medium flex items-center gap-1 transition-colors"
+                            className="px-2 py-0.5 rounded bg-[#52606D]/25 hover:bg-[#52606D]/40 border border-[#52606D]/50 text-[#BCC7D1] text-[10px] font-mono font-medium flex items-center gap-1 transition-colors"
                           >
                             <span>Scan Web</span>
                             <ArrowRight className="w-2.5 h-2.5" />
@@ -574,12 +596,12 @@ export function TargetDossierCard({
 
                 {/* Discovered Social & Community Profiles */}
                 <div>
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-semibold mb-1.5 flex items-center gap-1.5">
-                    <User className="w-3 h-3 text-sky-400" />
+                  <div className="text-[10px] font-mono uppercase tracking-wider text-[#9E9182] font-semibold mb-1.5 flex items-center gap-1.5">
+                    <User className="w-3 h-3 text-[#C5B08B]" />
                     <span>Confirmed Accounts ({dossier.socialProfiles.length})</span>
                   </div>
                   {dossier.socialProfiles.length === 0 ? (
-                    <div className="text-[11px] text-slate-400 bg-[#131720]/50 rounded-lg p-2.5 border border-white/[0.05]">
+                    <div className="text-[11px] text-[#8F8375] bg-[#15110E] rounded-md p-2.5 border border-[#2F251D]">
                       Run a scan to enumerate social & developer profiles.
                     </div>
                   ) : (
@@ -590,17 +612,17 @@ export function TargetDossierCard({
                           href={prof.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center justify-between p-2 rounded-lg bg-[#131720] hover:bg-white/[0.05] border border-white/[0.07] hover:border-sky-500/30 transition-colors group"
+                          className="flex items-center justify-between p-2 rounded-md bg-[#211A15] hover:bg-[#2B221C] border border-[#342A21] hover:border-[#8A724C] transition-colors group"
                         >
                           <div className="min-w-0">
-                            <div className="text-[10px] font-semibold text-slate-200 truncate">
+                            <div className="text-[10px] font-semibold text-[#EAE2D6] truncate">
                               {prof.platform}
                             </div>
-                            <div className="text-[9px] text-slate-400 font-mono truncate">
+                            <div className="text-[9px] text-[#9E9182] font-mono truncate">
                               @{prof.handle}
                             </div>
                           </div>
-                          <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-sky-400 flex-shrink-0" />
+                          <ExternalLink className="w-3 h-3 text-[#8F8375] group-hover:text-[#C5B08B] flex-shrink-0" />
                         </a>
                       ))}
                     </div>
@@ -611,9 +633,9 @@ export function TargetDossierCard({
                 <button
                   type="button"
                   onClick={onOpenDorkMatrix}
-                  className="w-full py-2 px-3 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/25 text-sky-300 font-mono text-[11px] font-medium flex items-center justify-center gap-1.5 transition-all"
+                  className="w-full py-2 px-3 rounded-md bg-[#241D17] hover:bg-[#2E251D] border border-[#8A724C]/45 text-[#D8C29D] font-mono text-[11px] font-medium flex items-center justify-center gap-1.5 transition-all"
                 >
-                  <Radar className="w-3.5 h-3.5 text-sky-400" />
+                  <Radar className="w-3.5 h-3.5 text-[#C5B08B]" />
                   <span>Open Private Account Dork Matrix</span>
                 </button>
               </>
@@ -621,14 +643,14 @@ export function TargetDossierCard({
 
             {activeTab === 'circle' && (
               <div className="space-y-2">
-                <div className="text-[10px] font-mono text-slate-400 leading-relaxed">
-                  <strong className="text-slate-200">Mutuals & Co-Authors (Inner Circle):</strong> Click{' '}
-                  <span className="text-emerald-400">Hunt</span> to pivot the investigation onto any close associate.
+                <div className="text-[10px] font-mono text-[#9E9182] leading-relaxed">
+                  <strong className="text-[#EAE2D6]">Mutuals & Co-Authors (Inner Circle):</strong> Click{' '}
+                  <span className="text-[#9AB8A0]">Hunt</span> to pivot the investigation onto any close associate.
                 </div>
                 {dossier.associates.length === 0 ? (
-                  <div className="p-3.5 rounded-lg bg-[#131720]/70 border border-white/[0.06] text-center space-y-2">
-                    <Users className="w-5 h-5 text-slate-400 mx-auto" />
-                    <div className="text-[11px] text-slate-400">
+                  <div className="p-3.5 rounded-md bg-[#15110E] border border-[#2F251D] text-center space-y-2">
+                    <Users className="w-5 h-5 text-[#8F8375] mx-auto" />
+                    <div className="text-[11px] text-[#8F8375]">
                       No mutual connections mapped yet.
                     </div>
                     <button
@@ -636,7 +658,7 @@ export function TargetDossierCard({
                       onClick={() =>
                         onPivotLead(dossier.primaryTarget, 'username', ['connection_mapper'])
                       }
-                      className="px-3 py-1 rounded-md bg-white/[0.05] hover:bg-white/[0.09] border border-white/[0.1] text-slate-200 text-[10px] font-mono font-medium"
+                      className="px-3 py-1 rounded bg-[#241D17] hover:bg-[#2E251D] border border-[#3E3228] text-[#DFD6C7] text-[10px] font-mono font-medium"
                     >
                       Run Mutual Circle Mapper
                     </button>
@@ -645,7 +667,7 @@ export function TargetDossierCard({
                   dossier.associates.map((assoc) => (
                     <div
                       key={assoc.handle}
-                      className="flex items-center justify-between gap-2 p-2 rounded-lg bg-[#131720] border border-white/[0.07] hover:border-emerald-500/30 transition-colors"
+                      className="flex items-center justify-between gap-2 p-2 rounded-md bg-[#211A15] border border-[#342A21] hover:border-[#46634B]/60 transition-colors"
                     >
                       <div className="flex items-center gap-2 min-w-0">
                         {assoc.avatarUrl ? (
@@ -653,18 +675,18 @@ export function TargetDossierCard({
                           <img
                             src={assoc.avatarUrl}
                             alt={assoc.handle}
-                            className="w-5 h-5 max-w-[20px] max-h-[20px] rounded-full object-cover border border-white/[0.12] flex-shrink-0"
+                            className="w-5 h-5 max-w-[20px] max-h-[20px] rounded-full object-cover grayscale border border-[#4A3B2E] flex-shrink-0"
                           />
                         ) : (
-                          <div className="w-5 h-5 max-w-[20px] max-h-[20px] rounded-full bg-emerald-500/15 text-emerald-300 font-mono text-[9px] font-semibold flex items-center justify-center flex-shrink-0">
+                          <div className="w-5 h-5 max-w-[20px] max-h-[20px] rounded-full bg-[#46634B]/25 text-[#9AB8A0] font-mono text-[9px] font-semibold flex items-center justify-center flex-shrink-0">
                             {assoc.handle.slice(0, 2).toUpperCase()}
                           </div>
                         )}
                         <div className="min-w-0">
-                          <div className="text-[11px] font-semibold text-slate-100 truncate">
+                          <div className="text-[11px] font-semibold text-[#EAE2D6] truncate">
                             @{assoc.handle}
                           </div>
-                          <div className="text-[9px] text-emerald-400/90 font-mono truncate">
+                          <div className="text-[9px] text-[#9AB8A0] font-mono truncate">
                             {assoc.relationship}
                           </div>
                         </div>
@@ -677,7 +699,7 @@ export function TargetDossierCard({
                             'social_presence_scanner',
                           ])
                         }
-                        className="px-2.5 py-1 rounded-md bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-200 text-[10px] font-mono font-medium flex-shrink-0 transition-colors"
+                        className="px-2.5 py-1 rounded bg-[#46634B]/22 hover:bg-[#46634B]/35 border border-[#46634B]/50 text-[#9AB8A0] text-[10px] font-mono font-medium flex-shrink-0 transition-colors"
                       >
                         Hunt
                       </button>
@@ -689,24 +711,24 @@ export function TargetDossierCard({
 
             {activeTab === 'timeline' && (
               <div className="space-y-2.5">
-                <div className="text-[10px] font-mono text-slate-400">
+                <div className="text-[10px] font-mono text-[#9E9182]">
                   Chronological Digital Footprint (earliest account creation to latest):
                 </div>
                 {dossier.timeline.length === 0 ? (
-                  <div className="p-3.5 rounded-lg bg-[#131720]/70 border border-white/[0.06] text-center text-[11px] text-slate-400">
+                  <div className="p-3.5 rounded-md bg-[#15110E] border border-[#2F251D] text-center text-[11px] text-[#8F8375]">
                     No account creation timestamps extracted yet. Run{' '}
-                    <strong className="text-slate-200">Deep Profile</strong> to build the chronological footprint.
+                    <strong className="text-[#D6CEC2]">Deep Profile</strong> to build the chronological footprint.
                   </div>
                 ) : (
-                  <div className="relative pl-4 border-l border-white/[0.12] space-y-3 py-1">
+                  <div className="relative pl-4 border-l border-[#42352A] space-y-3 py-1">
                     {dossier.timeline.map((item, idx) => (
                       <div key={idx} className="relative">
-                        <div className="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-sky-400 border-2 border-[#0F1219]" />
-                        <div className="flex items-center justify-between text-[10px] font-mono text-sky-400 font-semibold tabular-nums">
+                        <div className="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-[#C5B08B] border-2 border-[#1A1512]" />
+                        <div className="flex items-center justify-between text-[10px] font-mono text-[#C5B08B] font-semibold tabular-nums">
                           <span>{item.year}</span>
-                          {item.date && <span className="text-slate-400">{item.date}</span>}
+                          {item.date && <span className="text-[#8F8375]">{item.date}</span>}
                         </div>
-                        <div className="text-[11px] text-slate-200 mt-0.5">{item.event}</div>
+                        <div className="text-[11px] text-[#D6CEC2] mt-0.5">{item.event}</div>
                       </div>
                     ))}
                   </div>
@@ -716,9 +738,9 @@ export function TargetDossierCard({
           </div>
 
           {/* Footer Summary Strip */}
-          <div className="px-3.5 py-2 bg-[#0B0E14] border-t border-white/[0.06] flex items-center justify-between text-[10px] font-mono text-slate-400 tabular-nums">
+          <div className="px-3.5 py-2 bg-[#14100D] border-t border-[#342A21] flex items-center justify-between text-[10px] font-mono text-[#9E9182] tabular-nums">
             <span className="flex items-center gap-1.5">
-              <ShieldAlert className="w-3 h-3 text-rose-400/90" />
+              <ShieldAlert className="w-3 h-3 text-[#C97E79]" />
               <span>Breaches: {dossier.breachesCount}</span>
             </span>
             <span>Exposure Index: {riskScore}/100</span>

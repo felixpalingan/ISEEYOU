@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import {
@@ -39,27 +39,27 @@ export function AIAnalystCard({
     switch (level?.toUpperCase()) {
       case 'CRITICAL':
         return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-red-950 text-red-300 border border-vsc-critical flex items-center gap-1">
+          <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#2B1715] text-[#D69A94] border border-vsc-critical flex items-center gap-1">
             <Flame className="w-3 h-3 text-vsc-critical animate-pulse" />
             CRITICAL THREAT
           </span>
         );
       case 'HIGH':
         return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-orange-950 text-orange-300 border border-orange-500 flex items-center gap-1">
-            <AlertTriangle className="w-3 h-3 text-orange-400" />
+          <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#2D2018] text-[#D8B294] border border-[#96613A]/55 flex items-center gap-1">
+            <AlertTriangle className="w-3 h-3 text-[#D8B294]" />
             HIGH THREAT
           </span>
         );
       case 'MEDIUM':
         return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-yellow-950 text-yellow-300 border border-yellow-500">
+          <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#2B2418] text-[#D8C29D] border border-[#9A7F54]/55">
             MEDIUM THREAT
           </span>
         );
       default:
         return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-950 text-emerald-300 border border-emerald-500">
+          <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#212B23] text-[#9AB8A0] border border-[#46634B]/55">
             LOW THREAT
           </span>
         );
@@ -108,7 +108,7 @@ ${report.recommendations.map((r, i) => `${i + 1}. ${r}`).join('\n')}
             <div className="flex items-center gap-2">
               <span className="font-bold text-xs text-vsc-bright">AI RECON ANALYST // COPILOT</span>
               {report && getThreatBadge(report.threatLevel)}
-              <span className="text-[10px] px-1.5 py-0.2 rounded border border-vsc-borderSubtle bg-vsc-panel text-sky-400 font-mono">
+              <span className="text-[10px] px-1.5 py-0.2 rounded border border-vsc-borderSubtle bg-vsc-panel text-[#C5B08B] font-mono">
                 {report?.model || 'Gemini 1.5 Flash'}
               </span>
             </div>
@@ -204,7 +204,7 @@ ${report.recommendations.map((r, i) => `${i + 1}. ${r}`).join('\n')}
                   key={`exp-${idx}`}
                   className="p-2.5 bg-vsc-panel rounded border border-vsc-border text-xs flex items-start gap-2"
                 >
-                  <AlertTriangle className="w-3.5 h-3.5 text-amber-400 flex-shrink-0 mt-0.5" />
+                  <AlertTriangle className="w-3.5 h-3.5 text-[#D8C29D] flex-shrink-0 mt-0.5" />
                   <span className="text-[11px] text-vsc-bright font-mono">{exp}</span>
                 </div>
               ))}
@@ -238,7 +238,7 @@ ${report.recommendations.map((r, i) => `${i + 1}. ${r}`).join('\n')}
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <div className="flex items-center gap-2">
                         <span className="font-bold text-xs text-vsc-bright">{step.title}</span>
-                        <span className="text-[9px] px-1.5 py-0.2 rounded border border-sky-800 text-sky-400 bg-sky-950 font-mono">
+                        <span className="text-[9px] px-1.5 py-0.2 rounded border border-[#5E4A29] text-[#C5B08B] bg-[#261F18] font-mono">
                           {step.technique}
                         </span>
                       </div>
@@ -251,7 +251,7 @@ ${report.recommendations.map((r, i) => `${i + 1}. ${r}`).join('\n')}
 
                     <div className="pt-1 border-t border-vsc-borderSubtle/60 flex items-center gap-1.5 text-[10px]">
                       <span className="text-vsc-muted">Consequence / Impact:</span>
-                      <span className="text-amber-300 font-semibold">{step.impact}</span>
+                      <span className="text-[#D8C29D] font-semibold">{step.impact}</span>
                     </div>
                   </div>
                 </div>
@@ -262,13 +262,13 @@ ${report.recommendations.map((r, i) => `${i + 1}. ${r}`).join('\n')}
           {/* Actionable Recommendations */}
           <div className="bg-vsc-panel p-3.5 rounded border border-vsc-border space-y-2">
             <div className="flex items-center gap-1.5 font-bold text-xs text-vsc-bright">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#9AB8A0]" />
               <span>Tactical SecOps Mitigation Playbook</span>
             </div>
             <ul className="space-y-1.5 text-xs text-vsc-muted">
               {report.recommendations.map((rec, idx) => (
                 <li key={`rec-${idx}`} className="flex items-start gap-2">
-                  <span className="text-emerald-400 font-bold">✓</span>
+                  <span className="text-[#9AB8A0] font-bold">✓</span>
                   <span className="text-[11px] leading-relaxed text-vsc-text">{rec}</span>
                 </li>
               ))}

@@ -148,7 +148,7 @@ export function TelemetryTerminal({
               className={cn(
                 'text-[10px] px-1.5 py-0.2 rounded border font-bold',
                 findings.length > 0
-                  ? 'bg-red-950/80 border-vsc-critical text-vsc-critical'
+                  ? 'bg-[#2B1715] border-vsc-critical text-vsc-critical'
                   : 'bg-vsc-dropdown border-vsc-borderSubtle text-vsc-muted'
               )}
             >
@@ -251,7 +251,7 @@ export function TelemetryTerminal({
             className="h-full p-2.5 overflow-y-auto text-xs leading-relaxed space-y-1 select-text"
           >
             {filteredLogs.map((log) => (
-              <div key={log.id} className="flex items-start gap-2 hover:bg-white/[0.02] px-1 rounded transition-colors">
+              <div key={log.id} className="flex items-start gap-2 hover:bg-[#211A15] px-1 rounded transition-colors">
                 <span className="text-vsc-muted select-none text-[11px] font-mono flex-shrink-0">
                   [{log.timestamp}]
                 </span>
@@ -307,7 +307,7 @@ export function TelemetryTerminal({
                         </Badge>
                         <span className="font-bold text-xs text-vsc-bright">{finding.title}</span>
                         {(finding.cve_id || finding.cveId) && (
-                          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-red-950 text-red-300 border border-red-800">
+                          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-[#2B1715] text-[#D69A94] border border-[#7F2522]/60">
                             {finding.cve_id || finding.cveId}
                           </span>
                         )}

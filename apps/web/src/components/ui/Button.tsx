@@ -9,15 +9,15 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const variantStyles = {
   primary:
-    'bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold border-transparent shadow-sm focus-visible:ring-2 focus-visible:ring-sky-400/60',
+    'bg-[#7C2D28] hover:bg-[#913630] text-[#F2EBE0] font-semibold border-[#963B35] shadow-sm focus-visible:ring-2 focus-visible:ring-[#9A7F54]/60',
   secondary:
-    'bg-white/[0.04] hover:bg-white/[0.08] border-white/[0.08] text-slate-200 hover:text-white',
+    'bg-[#221B16] hover:bg-[#2B221C] border-[#382D24] text-[#DFD6C7] hover:text-[#F2EBE0]',
   danger:
-    'bg-rose-500/15 hover:bg-rose-500/25 border-rose-500/30 text-rose-300 hover:text-rose-200',
+    'bg-[#7F2522]/20 hover:bg-[#7F2522]/32 border-[#7F2522]/50 text-[#D69A94] hover:text-[#E8B4AF]',
   ghost:
-    'bg-transparent hover:bg-white/[0.05] text-slate-400 hover:text-slate-100 border-transparent',
+    'bg-transparent hover:bg-[#261E18] text-[#9E9182] hover:text-[#EAE2D6] border-transparent',
   outline:
-    'bg-transparent hover:bg-white/[0.05] border-white/[0.1] text-slate-300 hover:text-white',
+    'bg-transparent hover:bg-[#261E18] border-[#3C3026] text-[#CFC4B4] hover:text-[#EAE2D6]',
 };
 
 const sizeStyles = {

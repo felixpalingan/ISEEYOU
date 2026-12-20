@@ -77,8 +77,8 @@ export function RiskGauge({
 
   // Computed threat severity color tokens
   const gaugeColor = useMemo(() => {
-    if (score >= 70) return '#F14C4C'; // Critical Red
-    if (score >= 40) return '#CCA700'; // High / Warning Yellow-Orange
+    if (score >= 70) return '#8F322C'; // Critical Red
+    if (score >= 40) return '#9E7B46'; // High / Aged Ochre-Brass
     if (score > 0) return '#3794FF';   // Low / Medium Blue
     return '#89D185';                  // Success Green
   }, [score]);
@@ -103,11 +103,11 @@ export function RiskGauge({
         onClick={() => setIsOpen((prev) => !prev)}
         className={`flex items-center gap-2 px-2.5 py-1 rounded border transition-all cursor-pointer group ${
           score >= 70
-            ? 'bg-red-950/60 border-vsc-critical text-vsc-critical hover:bg-red-950/80 shadow-sm shadow-red-950/40'
+            ? 'bg-[#2B1715] border-[#7F2522] text-[#D69A94] hover:bg-[#381E1B] shadow-sm'
             : score >= 40
-            ? 'bg-yellow-950/50 border-vsc-warning text-vsc-warning hover:bg-yellow-950/70'
+            ? 'bg-[#2B2418] border-vsc-warning text-vsc-warning hover:bg-[#2B2418]'
             : score > 0
-            ? 'bg-blue-950/40 border-vsc-accent-blue text-sky-300 hover:bg-blue-950/60'
+            ? 'bg-[#23272B] border-vsc-accent-blue text-[#D8C29D] hover:bg-[#23272B]'
             : 'bg-vsc-dropdown border-vsc-borderSubtle text-vsc-success hover:bg-vsc-card'
         }`}
         title="Click to view interactive Attack Surface Risk Gauge"
@@ -302,7 +302,7 @@ export function RiskGauge({
             </div>
 
             <div className="flex items-center justify-between text-[11px] p-1 rounded bg-vsc-canvas/50">
-              <span className="flex items-center gap-1.5 text-red-400 font-bold">
+              <span className="flex items-center gap-1.5 text-[#D69A94] font-bold">
                 <AlertCircle className="w-3.5 h-3.5 text-vsc-critical" />
                 <span>Critical Severity (+35 pts)</span>
               </span>
@@ -310,24 +310,24 @@ export function RiskGauge({
             </div>
 
             <div className="flex items-center justify-between text-[11px] p-1 rounded bg-vsc-canvas/50">
-              <span className="flex items-center gap-1.5 text-orange-400 font-semibold">
-                <AlertTriangle className="w-3.5 h-3.5 text-orange-400" />
+              <span className="flex items-center gap-1.5 text-[#D8B294] font-semibold">
+                <AlertTriangle className="w-3.5 h-3.5 text-[#D8B294]" />
                 <span>High Severity (+20 pts)</span>
               </span>
               <span className="font-bold text-vsc-bright">{highFindings.length}</span>
             </div>
 
             <div className="flex items-center justify-between text-[11px] p-1 rounded bg-vsc-canvas/50">
-              <span className="flex items-center gap-1.5 text-yellow-400">
-                <Info className="w-3.5 h-3.5 text-yellow-400" />
+              <span className="flex items-center gap-1.5 text-[#D8C29D]">
+                <Info className="w-3.5 h-3.5 text-[#D8C29D]" />
                 <span>Medium Severity (+10 pts)</span>
               </span>
               <span className="font-bold text-vsc-bright">{mediumFindings.length}</span>
             </div>
 
             <div className="flex items-center justify-between text-[11px] p-1 rounded bg-vsc-canvas/50">
-              <span className="flex items-center gap-1.5 text-blue-300">
-                <Info className="w-3.5 h-3.5 text-blue-400" />
+              <span className="flex items-center gap-1.5 text-[#BCC7D1]">
+                <Info className="w-3.5 h-3.5 text-[#BCC7D1]" />
                 <span>Low / Info Severity (+5 pts)</span>
               </span>
               <span className="font-bold text-vsc-bright">{lowFindings.length}</span>

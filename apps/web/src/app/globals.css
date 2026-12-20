@@ -5,49 +5,49 @@
 @tailwind utilities;
 
 :root {
-  /* Tactical Carbon Obsidian Design System Tokens */
-  --vsc-canvas: #090B10;
-  --vsc-sidebar: #0F1219;
-  --vsc-activity-bar: #141821;
-  --vsc-panel-bg: #0B0E14;
-  --vsc-dropdown-bg: #141821;
-  --vsc-card-bg: #131720;
+  /* Aged Noir Precinct Corkboard — Zero-Neon Matte Archival Palette */
+  --vsc-canvas: #14100D;
+  --vsc-sidebar: #1A1512;
+  --vsc-activity-bar: #161210;
+  --vsc-panel-bg: #100D0B;
+  --vsc-dropdown-bg: #1D1713;
+  --vsc-card-bg: #211A15;
 
-  --vsc-border: #1E2433;
-  --vsc-border-focus: #38BDF8;
-  --vsc-border-subtle: #262E40;
+  --vsc-border: #342A21;
+  --vsc-border-focus: #9A7F54;
+  --vsc-border-subtle: #42352A;
 
-  --vsc-text-primary: #CBD5E1;
-  --vsc-text-secondary: #64748B;
-  --vsc-text-bright: #F8FAFC;
+  --vsc-text-primary: #D6CEC2;
+  --vsc-text-secondary: #8F8375;
+  --vsc-text-bright: #EAE2D6;
 
-  --vsc-accent-blue: #38BDF8;
-  --vsc-accent-hover: #0EA5E9;
-  --vsc-selection: rgba(56, 189, 248, 0.18);
+  --vsc-accent-blue: #9A7F54;
+  --vsc-accent-hover: #B09366;
+  --vsc-selection: rgba(154, 127, 84, 0.24);
 
-  --vsc-severity-critical: #F43F5E;
-  --vsc-severity-warning: #F59E0B;
-  --vsc-severity-info: #38BDF8;
-  --vsc-severity-success: #10B981;
+  --vsc-severity-critical: #8F322C;
+  --vsc-severity-warning: #9E7B46;
+  --vsc-severity-info: #6E7F8D;
+  --vsc-severity-success: #46634B;
 
-  --vsc-syntax-keyword: #38BDF8;
-  --vsc-syntax-string: #F59E0B;
-  --vsc-syntax-number: #10B981;
+  --vsc-syntax-keyword: #C5B08B;
+  --vsc-syntax-string: #C89F78;
+  --vsc-syntax-number: #8FB095;
 }
 
 * {
-  caret-color: var(--vsc-accent-blue);
+  caret-color: #C5B08B;
 }
 
 ::selection {
-  background-color: rgba(56, 189, 248, 0.22);
-  color: #F8FAFC;
+  background-color: rgba(154, 127, 84, 0.28);
+  color: #F4EFE6;
 }
 
 body {
   background-color: var(--vsc-canvas);
   color: var(--vsc-text-primary);
-  font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
   font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   font-variant-numeric: tabular-nums;
   overflow: hidden;
@@ -55,7 +55,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Refined Tactical Scrollbars */
+/* Aged Archival Scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -64,54 +64,155 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.16);
+  background: rgba(184, 165, 138, 0.20);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.28);
+  background: rgba(184, 165, 138, 0.34);
 }
 
-/* React Flow Carbon Obsidian Overrides */
+/* Tactile Noir Corkboard Surface */
+.noir-corkboard-canvas {
+  background-color: #5D432E !important;
+  background-image:
+    radial-gradient(ellipse 68% 58% at 50% 34%, rgba(236, 206, 162, 0.24) 0%, rgba(96, 68, 44, 0.08) 50%, rgba(16, 11, 8, 0.88) 100%),
+    radial-gradient(rgba(40, 24, 12, 0.28) 1px, transparent 1px),
+    radial-gradient(rgba(208, 172, 124, 0.18) 1px, transparent 1px),
+    radial-gradient(rgba(30, 18, 9, 0.22) 1.2px, transparent 1.2px);
+  background-size: 100% 100%, 7px 7px, 9px 9px, 13px 13px;
+  background-position: 0 0, 0 0, 3px 4px, 5px 2px;
+  box-shadow: inset 0 0 54px rgba(0, 0, 0, 0.84), inset 0 0 0 1px rgba(52, 42, 33, 0.65);
+}
+
+/* Ruled Manila Index Card Lines */
+.manila-ruled-card {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 19px,
+    rgba(89, 74, 56, 0.14) 20px
+  );
+}
+
+/* Matte 3D Mineral / Oxidized Pushpins */
+.noir-pushpin {
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  box-shadow:
+    0 3px 5px rgba(0, 0, 0, 0.58),
+    inset -2px -2px 3px rgba(0, 0, 0, 0.42),
+    inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.26);
+  pointer-events: none;
+}
+
+.pin-oxblood {
+  background: radial-gradient(circle at 35% 32%, #9A3B36, #4F1815);
+}
+.pin-brass {
+  background: radial-gradient(circle at 35% 32%, #B59867, #5E4A29);
+}
+.pin-olive {
+  background: radial-gradient(circle at 35% 32%, #5E7862, #2B3B2E);
+}
+.pin-slate {
+  background: radial-gradient(circle at 35% 32%, #687A8A, #2C3640);
+}
+.pin-iron {
+  background: radial-gradient(circle at 35% 32%, #605A54, #26221F);
+}
+
+/* Ink Rubber Stamp */
+.noir-rubber-stamp {
+  font-family: 'Courier Prime', 'Cascadia Mono', 'JetBrains Mono', 'Courier New', monospace;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  border: 1.5px solid currentColor;
+  padding: 1px 5px;
+  border-radius: 2px;
+  display: inline-block;
+  transform: rotate(-3.5deg);
+  opacity: 0.88;
+  line-height: 1.25;
+}
+
+/* Aged Ochre Sticky Note with Folded Corner */
+.noir-sticky-slip {
+  position: relative;
+  background-color: #D5C89F;
+  color: #2B2317;
+  border: 1px solid #B0A074;
+  box-shadow: 2px 6px 14px rgba(0, 0, 0, 0.42);
+}
+
+.noir-sticky-slip::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 14px;
+  height: 14px;
+  background: linear-gradient(135deg, rgba(43, 35, 23, 0.16) 50%, transparent 50%);
+  pointer-events: none;
+}
+
+/* React Flow Matte Walnut Overrides */
 .react-flow__controls {
-  background-color: rgba(15, 18, 25, 0.92) !important;
-  backdrop-filter: blur(12px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+  background-color: rgba(22, 18, 16, 0.94) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid #362B22 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.52) !important;
   border-radius: 8px !important;
   overflow: hidden;
 }
 
 .react-flow__controls-button {
   background-color: transparent !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
-  fill: #94A3B8 !important;
-  color: #94A3B8 !important;
+  border-bottom: 1px solid rgba(54, 43, 34, 0.85) !important;
+  fill: #B8AB9A !important;
+  color: #B8AB9A !important;
   transition: background-color 150ms ease, fill 150ms ease !important;
 }
 
 .react-flow__controls-button:hover {
-  background-color: rgba(255, 255, 255, 0.06) !important;
-  fill: #F8FAFC !important;
-  color: #F8FAFC !important;
+  background-color: rgba(154, 127, 84, 0.16) !important;
+  fill: #EAE2D6 !important;
+  color: #EAE2D6 !important;
 }
 
 .react-flow__minimap {
-  background-color: rgba(15, 18, 25, 0.92) !important;
-  backdrop-filter: blur(12px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background-color: rgba(22, 18, 16, 0.94) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid #362B22 !important;
   border-radius: 8px !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.52) !important;
 }
 
 .react-flow__edge-path {
-  stroke: #334155 !important;
-  stroke-width: 1.5 !important;
+  stroke: #7F2522;
+  stroke-width: 2;
 }
 
 .react-flow__handle {
   width: 7px !important;
   height: 7px !important;
-  background-color: #475569 !important;
-  border: 1.5px solid #090B10 !important;
+  background-color: #7F2522 !important;
+  border: 1.5px solid #241A13 !important;
   border-radius: 50% !important;
+}
+
+.react-flow__attribution {
+  background-color: rgba(22, 18, 16, 0.72) !important;
+  color: #8F8375 !important;
+  border-top-right-radius: 4px;
+  font-size: 9px !important;
+}
+.react-flow__attribution a {
+  color: #B8AB9A !important;
 }

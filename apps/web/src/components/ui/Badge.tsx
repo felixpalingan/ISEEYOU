@@ -12,29 +12,31 @@ interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 const variantStyles: Record<string, string> = {
-  // Severity variants (Restrained saturation, high contrast legibility)
-  critical: 'bg-rose-500/10 border-rose-500/30 text-rose-300 font-semibold',
-  high: 'bg-amber-500/10 border-amber-500/30 text-amber-300 font-semibold',
-  medium: 'bg-amber-500/10 border-amber-500/25 text-amber-200 font-medium',
-  low: 'bg-sky-500/10 border-sky-500/25 text-sky-300',
-  info: 'bg-white/[0.04] border-white/[0.08] text-slate-300',
-  success: 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300 font-medium',
+  // Severity variants (Zero-Neon Matte Archival)
+  critical: 'bg-[#7F2522]/22 border-[#7F2522]/50 text-[#D69A94] font-semibold',
+  high: 'bg-[#8A724C]/20 border-[#8A724C]/45 text-[#D8C29D] font-semibold',
+  medium: 'bg-[#8A724C]/16 border-[#8A724C]/38 text-[#D8C29D] font-medium',
+  low: 'bg-[#52606D]/22 border-[#52606D]/45 text-[#BCC7D1]',
+  info: 'bg-[#241D17] border-[#382D24] text-[#C4B8A8]',
+  success: 'bg-[#46634B]/22 border-[#46634B]/48 text-[#9AB8A0] font-medium',
 
-  // Entity type variants (Quiet dark surface + subtle semantic text tint)
-  domain: 'bg-sky-500/10 border-sky-500/25 text-sky-300 font-mono font-medium',
-  subdomain: 'bg-white/[0.04] border-white/[0.08] text-sky-300 font-mono',
-  ip: 'bg-white/[0.04] border-white/[0.08] text-emerald-300 font-mono font-medium',
-  email: 'bg-amber-500/10 border-amber-500/25 text-amber-300 font-mono font-medium',
-  username: 'bg-sky-500/10 border-sky-500/25 text-sky-300 font-mono font-medium',
-  port: 'bg-white/[0.04] border-white/[0.08] text-cyan-300 font-mono',
-  breach: 'bg-rose-500/10 border-rose-500/30 text-rose-300 font-mono font-semibold',
-  secret: 'bg-rose-500/10 border-rose-500/30 text-rose-300 font-mono font-semibold',
-  document: 'bg-white/[0.04] border-white/[0.08] text-slate-300 font-mono',
-  associate: 'bg-emerald-500/10 border-emerald-500/25 text-emerald-300 font-mono font-medium',
-  organization: 'bg-white/[0.04] border-white/[0.08] text-amber-200 font-mono font-medium',
-  location: 'bg-white/[0.04] border-white/[0.08] text-slate-300 font-mono font-medium',
+  // Entity type variants (Matte mineral pigments)
+  domain: 'bg-[#52606D]/22 border-[#52606D]/45 text-[#BCC7D1] font-mono font-medium',
+  subdomain: 'bg-[#52606D]/20 border-[#52606D]/40 text-[#BCC7D1] font-mono',
+  ip: 'bg-[#46634B]/22 border-[#46634B]/48 text-[#9AB8A0] font-mono font-medium',
+  email: 'bg-[#8A724C]/20 border-[#8A724C]/45 text-[#D8C29D] font-mono font-medium',
+  username: 'bg-[#52606D]/22 border-[#52606D]/45 text-[#BCC7D1] font-mono font-medium',
+  port: 'bg-[#52606D]/18 border-[#52606D]/40 text-[#BCC7D1] font-mono',
+  breach: 'bg-[#7F2522]/22 border-[#7F2522]/50 text-[#D69A94] font-mono font-semibold',
+  secret: 'bg-[#7F2522]/22 border-[#7F2522]/50 text-[#D69A94] font-mono font-semibold',
+  document: 'bg-[#241D17] border-[#382D24] text-[#C4B8A8] font-mono',
+  associate: 'bg-[#46634B]/22 border-[#46634B]/48 text-[#9AB8A0] font-mono font-medium',
+  organization: 'bg-[#8A724C]/20 border-[#8A724C]/45 text-[#D8C29D] font-mono font-medium',
+  location: 'bg-[#241D17] border-[#382D24] text-[#C4B8A8] font-mono font-medium',
+  phone: 'bg-[#46634B]/22 border-[#46634B]/48 text-[#9AB8A0] font-mono font-medium',
+  archive: 'bg-[#8A724C]/20 border-[#8A724C]/45 text-[#D8C29D] font-mono font-medium',
 
-  default: 'bg-white/[0.04] border-white/[0.08] text-slate-400',
+  default: 'bg-[#241D17] border-[#382D24] text-[#C4B8A8]',
 };
 
 const sizeStyles = {
@@ -67,7 +69,7 @@ export function Badge({
         <span
           className={cn(
             'w-1.5 h-1.5 rounded-full animate-pulse',
-            variant === 'critical' ? 'bg-rose-400' : 'bg-sky-400'
+            variant === 'critical' ? 'bg-[#9E3D37]' : 'bg-[#B09366]'
           )}
         />
       )}

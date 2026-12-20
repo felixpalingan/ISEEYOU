@@ -283,49 +283,49 @@ export function OmniSearchBar({
       {/* Operating Mode Segmented Control */}
       <div
         data-testid="recon-mode-switcher"
-        className="hidden xl:flex items-center bg-[#0B0E14] border border-white/[0.08] rounded-lg p-0.5 text-[11px] font-mono flex-shrink-0"
+        className="hidden xl:flex items-center bg-[#100D0B] border border-[#342A21] rounded-md p-0.5 text-[11px] font-mono flex-shrink-0"
       >
         <button
           type="button"
           onClick={() => handleSwitchMode('web')}
           className={cn(
-            'flex items-center gap-1.5 px-2.5 py-1 rounded-md transition-all font-medium',
+            'flex items-center gap-1.5 px-2.5 py-1 rounded transition-all font-medium',
             currentMode === 'web'
-              ? 'bg-white/[0.08] text-white border border-white/[0.08] shadow-sm'
-              : 'text-slate-400 hover:text-slate-200 border border-transparent'
+              ? 'bg-[#282019] text-[#EAE2D6] border border-[#4A3B2E] shadow-sm'
+              : 'text-[#9E9182] hover:text-[#EAE2D6] border border-transparent'
           )}
           title="Web & Infrastructure Mode (Domain, Subdomain, IP, Ports, SPF/DMARC)"
         >
-          <Globe className={cn('w-3 h-3', currentMode === 'web' ? 'text-sky-400' : 'text-slate-500')} />
+          <Globe className={cn('w-3 h-3', currentMode === 'web' ? 'text-[#C5B08B]' : 'text-[#8F8375]')} />
           <span>Web & Infra</span>
         </button>
         <button
           type="button"
           onClick={() => handleSwitchMode('identity')}
           className={cn(
-            'flex items-center gap-1.5 px-2.5 py-1 rounded-md transition-all font-medium',
+            'flex items-center gap-1.5 px-2.5 py-1 rounded transition-all font-medium',
             currentMode === 'identity'
-              ? 'bg-white/[0.08] text-white border border-white/[0.08] shadow-sm'
-              : 'text-slate-400 hover:text-slate-200 border border-transparent'
+              ? 'bg-[#282019] text-[#EAE2D6] border border-[#4A3B2E] shadow-sm'
+              : 'text-[#9E9182] hover:text-[#EAE2D6] border border-transparent'
           )}
           title="Identity & Footprint Mode (Username, Email, 16+ Socials, Breaches)"
         >
-          <User className={cn('w-3 h-3', currentMode === 'identity' ? 'text-sky-400' : 'text-slate-500')} />
+          <User className={cn('w-3 h-3', currentMode === 'identity' ? 'text-[#C5B08B]' : 'text-[#8F8375]')} />
           <span>Identity</span>
         </button>
       </div>
 
       {/* Main Search Input Container */}
-      <div className="relative w-[390px] xl:w-[410px]">
+      <div className="relative w-[340px] xl:w-[375px] max-w-[46vw]">
         <div
           className={cn(
-            'flex items-center bg-[#0B0E14] border rounded-lg px-3 py-1 transition-all duration-150',
+            'flex items-center bg-[#100D0B] border rounded-md px-3 py-1 transition-all duration-150',
             isFocused
-              ? 'border-sky-400/60 ring-2 ring-sky-400/15'
-              : 'border-white/[0.09] hover:border-white/[0.16]'
+              ? 'border-[#9A7F54] ring-2 ring-[#9A7F54]/20'
+              : 'border-[#382D24] hover:border-[#4A3B2E]'
           )}
         >
-          <Search className="w-3.5 h-3.5 text-slate-500 mr-2 flex-shrink-0" />
+          <Search className="w-3.5 h-3.5 text-[#8F8375] mr-2 flex-shrink-0" />
 
           <input
             ref={inputRef}
@@ -338,7 +338,7 @@ export function OmniSearchBar({
             onFocus={() => setIsFocused(true)}
             onKeyDown={handleKeyDown}
             placeholder="Enter target: domain, IP, email, or username... (/)"
-            className="bg-transparent border-none outline-none text-xs text-slate-100 w-full font-mono placeholder:text-slate-500"
+            className="bg-transparent border-none outline-none text-xs text-[#EAE2D6] w-full font-mono placeholder:text-[#7D7265]"
           />
 
           {/* Clear Button */}
@@ -349,7 +349,7 @@ export function OmniSearchBar({
                 setValue('');
                 if (manualType) setManualType(null);
               }}
-              className="text-slate-500 hover:text-slate-200 p-0.5 mr-1.5 transition-colors"
+              className="text-[#8F8375] hover:text-[#EAE2D6] p-0.5 mr-1.5 transition-colors"
               title="Clear input"
             >
               <X className="w-3.5 h-3.5" />
@@ -365,7 +365,7 @@ export function OmniSearchBar({
               className="mr-2 flex-shrink-0 flex items-center font-semibold tracking-wider"
               title={ssrfCheck.reason}
             >
-              <ShieldAlert className="w-3 h-3 mr-1 text-rose-400" />
+              <ShieldAlert className="w-3 h-3 mr-1 text-[#D69A94]" />
               <span>SSRF BLOCKED</span>
             </Badge>
           ) : (
@@ -381,7 +381,7 @@ export function OmniSearchBar({
                 className={cn(
                   'inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-medium tracking-wider transition-colors border select-none cursor-pointer',
                   badgeConfig.colorClass,
-                  'hover:brightness-125 focus:outline-none focus:ring-1 focus:ring-sky-400/50'
+                  'hover:brightness-110 focus:outline-none focus:ring-1 focus:ring-[#9A7F54]'
                 )}
                 title="Click to manually switch entity type (Username, Domain, Email, IP)"
               >
@@ -394,9 +394,9 @@ export function OmniSearchBar({
               {isTypeDropdownOpen && (
                 <div
                   data-testid="entity-type-dropdown"
-                  className="absolute right-0 top-full mt-1.5 w-40 bg-[#0F1219]/98 backdrop-blur-xl border border-white/[0.1] rounded-lg shadow-2xl py-1 z-[60] font-mono text-[11px]"
+                  className="absolute right-0 top-full mt-1.5 w-40 bg-[#181310]/98 backdrop-blur-md border border-[#362B22] rounded-md shadow-2xl py-1 z-[60] font-mono text-[11px]"
                 >
-                  <div className="px-2.5 py-1 text-[9px] uppercase tracking-wider text-slate-400 font-semibold border-b border-white/[0.06]">
+                  <div className="px-2.5 py-1 text-[9px] uppercase tracking-wider text-[#9E9182] font-semibold border-b border-[#342A21]">
                     Set Entity Type
                   </div>
                   {(
@@ -440,15 +440,15 @@ export function OmniSearchBar({
                           setIsTypeDropdownOpen(false);
                         }}
                         className={cn(
-                          'w-full px-2.5 py-1.5 flex items-center justify-between text-left hover:bg-white/[0.06] transition-colors',
-                          isSelected ? 'text-sky-300 font-semibold' : 'text-slate-300'
+                          'w-full px-2.5 py-1.5 flex items-center justify-between text-left hover:bg-[#261E18] transition-colors',
+                          isSelected ? 'text-[#D8C29D] font-semibold' : 'text-[#D6CEC2]'
                         )}
                       >
                         <div className="flex items-center gap-1.5">
-                          <IconComp className="w-3 h-3 text-slate-400" />
+                          <IconComp className="w-3 h-3 text-[#9E9182]" />
                           <span>{item.label}</span>
                         </div>
-                        {isSelected && <Check className="w-3 h-3 text-sky-400 stroke-[2.5]" />}
+                        {isSelected && <Check className="w-3 h-3 text-[#C5B08B] stroke-[2.5]" />}
                       </button>
                     );
                   })}
@@ -460,7 +460,7 @@ export function OmniSearchBar({
                         setManualType(null);
                         setIsTypeDropdownOpen(false);
                       }}
-                      className="w-full px-2.5 py-1 text-[10px] text-slate-400 hover:text-slate-200 hover:bg-white/[0.04] text-left border-t border-white/[0.06] mt-0.5"
+                      className="w-full px-2.5 py-1 text-[10px] text-[#9E9182] hover:text-[#EAE2D6] hover:bg-[#241D17] text-left border-t border-[#342A21] mt-0.5"
                     >
                       Reset to Auto-Detect
                     </button>
@@ -488,12 +488,12 @@ export function OmniSearchBar({
         {ssrfCheck.isBlocked && value.trim().length > 0 && (
           <div
             data-testid="ssrf-warning-banner"
-            className="absolute top-full left-0 right-0 mt-1.5 p-2.5 bg-[#141118]/98 border border-rose-500/40 rounded-lg shadow-2xl z-50 text-[11px] text-rose-200 font-mono flex items-start gap-2 backdrop-blur-md"
+            className="absolute top-full left-0 right-0 mt-1.5 p-2.5 bg-[#221614]/98 border border-[#7F2522]/60 rounded-md shadow-2xl z-50 text-[11px] text-[#E6BDB8] font-mono flex items-start gap-2 backdrop-blur-md"
           >
-            <ShieldAlert className="w-4 h-4 text-rose-400 flex-shrink-0 mt-0.5" />
+            <ShieldAlert className="w-4 h-4 text-[#D69A94] flex-shrink-0 mt-0.5" />
             <div className="flex-1">
-              <strong className="block text-rose-200 font-semibold">Anti-SSRF Policy Active:</strong>
-              <span className="text-[10px] leading-tight block text-rose-300/80 mt-0.5">
+              <strong className="block text-[#F0CBC6] font-semibold">Anti-SSRF Policy Active:</strong>
+              <span className="text-[10px] leading-tight block text-[#D6A6A0] mt-0.5">
                 {ssrfCheck.reason}
               </span>
             </div>
@@ -502,25 +502,25 @@ export function OmniSearchBar({
 
         {/* Quick Suggestions, Mode Switcher & Modular ON/OFF Dropdown */}
         {isFocused && (
-          <div className="absolute top-full left-0 right-0 mt-1.5 bg-[#0F1219]/98 backdrop-blur-xl border border-white/[0.09] rounded-xl shadow-2xl z-50 overflow-hidden font-mono text-xs">
+          <div className="absolute top-full left-0 right-0 mt-1.5 bg-[#181310]/98 backdrop-blur-md border border-[#362B22] rounded-lg shadow-2xl z-50 overflow-hidden font-mono text-xs">
             {/* Mode Selector inside Dropdown */}
-            <div className="px-3 py-2 bg-[#141821] border-b border-white/[0.06] flex items-center justify-between">
-              <span className="text-[10px] text-slate-400 uppercase font-semibold tracking-wider flex items-center gap-1.5">
-                <SlidersHorizontal className="w-3 h-3 text-sky-400" />
+            <div className="px-3 py-2 bg-[#14100D] border-b border-[#342A21] flex items-center justify-between">
+              <span className="text-[10px] text-[#9E9182] uppercase font-semibold tracking-wider flex items-center gap-1.5">
+                <SlidersHorizontal className="w-3 h-3 text-[#C5B08B]" />
                 Active Mode & Modules
               </span>
-              <div className="flex items-center gap-1 bg-[#090B10] p-0.5 rounded-md border border-white/[0.06]">
+              <div className="flex items-center gap-1 bg-[#100D0B] p-0.5 rounded border border-[#342A21]">
                 <button
                   type="button"
                   onClick={() => handleSwitchMode('web')}
                   className={cn(
                     'px-2 py-0.5 rounded text-[10px] transition-colors flex items-center gap-1',
                     currentMode === 'web'
-                      ? 'bg-white/[0.09] text-white font-semibold'
-                      : 'text-slate-400 hover:text-slate-200'
+                      ? 'bg-[#282019] text-[#EAE2D6] font-semibold'
+                      : 'text-[#9E9182] hover:text-[#EAE2D6]'
                   )}
                 >
-                  <Globe className="w-2.5 h-2.5 text-sky-400" />
+                  <Globe className="w-2.5 h-2.5 text-[#C5B08B]" />
                   <span>Web/Infra</span>
                 </button>
                 <button
@@ -529,19 +529,19 @@ export function OmniSearchBar({
                   className={cn(
                     'px-2 py-0.5 rounded text-[10px] transition-colors flex items-center gap-1',
                     currentMode === 'identity'
-                      ? 'bg-white/[0.09] text-white font-semibold'
-                      : 'text-slate-400 hover:text-slate-200'
+                      ? 'bg-[#282019] text-[#EAE2D6] font-semibold'
+                      : 'text-[#9E9182] hover:text-[#EAE2D6]'
                   )}
                 >
-                  <User className="w-2.5 h-2.5 text-sky-400" />
+                  <User className="w-2.5 h-2.5 text-[#C5B08B]" />
                   <span>Identity</span>
                 </button>
               </div>
             </div>
 
             {/* Module ON/OFF Checkboxes */}
-            <div className="p-2.5 border-b border-white/[0.06] bg-[#0B0E14] space-y-1.5">
-              <div className="text-[10px] text-slate-400 mb-1">
+            <div className="p-2.5 border-b border-[#342A21] bg-[#100D0B] space-y-1.5">
+              <div className="text-[10px] text-[#9E9182] mb-1">
                 Select active OSINT extractors for this scan:
               </div>
               {modeModules.map((mod) => {
@@ -552,10 +552,10 @@ export function OmniSearchBar({
                     type="button"
                     onClick={() => handleToggleModule(mod.id)}
                     className={cn(
-                      'w-full flex items-start justify-between p-2 rounded-lg border text-left transition-all',
+                      'w-full flex items-start justify-between p-2 rounded-md border text-left transition-all',
                       isEnabled
-                        ? 'bg-white/[0.04] border-white/[0.1] text-slate-100'
-                        : 'bg-transparent border-white/[0.04] text-slate-500 hover:text-slate-300'
+                        ? 'bg-[#221B16] border-[#42352A] text-[#EAE2D6]'
+                        : 'bg-transparent border-[#2A221B] text-[#8F8375] hover:text-[#D6CEC2]'
                     )}
                   >
                     <div className="flex items-start gap-2.5 pr-2">
@@ -563,15 +563,15 @@ export function OmniSearchBar({
                         className={cn(
                           'w-3.5 h-3.5 rounded flex items-center justify-center mt-0.5 border flex-shrink-0 transition-colors',
                           isEnabled
-                            ? 'bg-sky-500 border-sky-400 text-slate-950'
-                            : 'border-white/[0.15] bg-transparent'
+                            ? 'bg-[#9A7F54] border-[#B09366] text-[#14100D]'
+                            : 'border-[#4A3B2E] bg-transparent'
                         )}
                       >
                         {isEnabled && <Check className="w-2.5 h-2.5 stroke-[3]" />}
                       </div>
                       <div>
                         <div className="text-[11px] font-semibold">{mod.label}</div>
-                        <div className="text-[10px] text-slate-400 leading-tight mt-0.5 font-sans">
+                        <div className="text-[10px] text-[#9E9182] leading-tight mt-0.5 font-sans">
                           {mod.description}
                         </div>
                       </div>
@@ -580,8 +580,8 @@ export function OmniSearchBar({
                       className={cn(
                         'text-[9px] px-1.5 py-0.5 rounded font-semibold uppercase flex-shrink-0',
                         isEnabled
-                          ? 'bg-sky-500/15 text-sky-300 border border-sky-500/30'
-                          : 'bg-white/[0.03] text-slate-500 border border-white/[0.06]'
+                          ? 'bg-[#8A724C]/22 text-[#D8C29D] border border-[#9A7F54]/45'
+                          : 'bg-[#1A1512] text-[#8F8375] border border-[#342A21]'
                       )}
                     >
                       {isEnabled ? 'ON' : 'OFF'}
@@ -592,12 +592,12 @@ export function OmniSearchBar({
             </div>
 
             {/* Quick Target Presets */}
-            <div className="px-3 py-1.5 bg-[#141821] border-b border-white/[0.06] text-[10px] text-slate-400 uppercase font-semibold tracking-wider flex items-center justify-between">
+            <div className="px-3 py-1.5 bg-[#14100D] border-b border-[#342A21] text-[10px] text-[#9E9182] uppercase font-semibold tracking-wider flex items-center justify-between">
               <span>Quick {currentMode === 'identity' ? 'Identity' : 'Web'} Presets</span>
-              <span className="text-[9px] lowercase text-slate-500">↵ enter to scan</span>
+              <span className="text-[9px] lowercase text-[#7D7265]">↵ enter to scan</span>
             </div>
 
-            <div className="py-1 bg-[#0F1219]">
+            <div className="py-1 bg-[#181310]">
               {samples.map((sample) => (
                 <button
                   key={sample.value}
@@ -614,11 +614,11 @@ export function OmniSearchBar({
                       activeForMode.length > 0 ? activeForMode : validMods
                     );
                   }}
-                  className="w-full px-3 py-1.5 flex items-center justify-between text-left hover:bg-white/[0.04] text-slate-300 hover:text-white group transition-colors"
+                  className="w-full px-3 py-1.5 flex items-center justify-between text-left hover:bg-[#241D17] text-[#D6CEC2] hover:text-[#EAE2D6] group transition-colors"
                 >
                   <div className="flex items-center gap-2">
-                    <ArrowRight className="w-3 h-3 text-slate-500 group-hover:text-sky-400 transition-colors" />
-                    <span className="font-medium text-slate-100">{sample.value}</span>
+                    <ArrowRight className="w-3 h-3 text-[#8F8375] group-hover:text-[#C5B08B] transition-colors" />
+                    <span className="font-medium text-[#EAE2D6]">{sample.value}</span>
                   </div>
                   <Badge variant={sample.type} size="xs">
                     {sample.label}
@@ -630,7 +630,7 @@ export function OmniSearchBar({
         )}
       </div>
 
-      {/* Inline Quick Module Toggle Pills (Quiet Monochrome Surface + Crisp Sky Active Dot) */}
+      {/* Inline Quick Module Toggle Pills */}
       <div
         data-testid="module-toggle-pills"
         className="hidden 2xl:flex items-center gap-1 flex-shrink-0"
@@ -644,16 +644,16 @@ export function OmniSearchBar({
               onClick={() => handleToggleModule(mod.id)}
               title={`${mod.label}: ${mod.description} (Click to toggle ON/OFF)`}
               className={cn(
-                'flex items-center gap-1.5 px-2 py-1 rounded-md text-[10px] font-mono border transition-all',
+                'flex items-center gap-1.5 px-2 py-1 rounded text-[10px] font-mono border transition-all',
                 isEnabled
-                  ? 'bg-white/[0.04] border-white/[0.1] text-slate-200 hover:bg-white/[0.07]'
-                  : 'bg-transparent border-white/[0.04] text-slate-500 hover:text-slate-300'
+                  ? 'bg-[#211A15] border-[#42352A] text-[#DFD6C7] hover:bg-[#2B221C]'
+                  : 'bg-transparent border-[#2A221B] text-[#8F8375] hover:text-[#D6CEC2]'
               )}
             >
               <span
                 className={cn(
                   'w-1.5 h-1.5 rounded-full transition-colors',
-                  isEnabled ? 'bg-sky-400' : 'bg-slate-700'
+                  isEnabled ? 'bg-[#C5B08B]' : 'bg-[#4A3B2E]'
                 )}
               />
               <span>{mod.shortLabel}</span>
